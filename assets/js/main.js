@@ -99,6 +99,54 @@
     updateMore();
   }
 
+  /* ---------- project tiles: staggered entrance animation ---------- */
+  var projReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var projAnim = !!(projectGrid && !projReduce && "IntersectionObserver" in window);
+
+  function playIn(items) {
+    items.forEach(function (item, i) {
+      item.classList.remove("is-in");
+      item.style.setProperty("--d", Math.min(i, 8) * 70 + "ms");
+    });
+    void projectGrid.offsetWidth; // restart the keyframes
+    items.forEach(function (item) {
+      item.classList.add("is-in");
+    });
+  }
+
+  function visibleTiles() {
+    return Array.prototype.filter.call(projectItems, function (item) {
+      return !item.hidden && item.offsetParent !== null;
+    });
+  }
+
+  if (projAnim) {
+    projectGrid.classList.add("anim-ready");
+    var tileIo = new IntersectionObserver(function (entries) {
+      var batch = entries
+        .filter(function (e) { return e.isIntersecting; })
+        .map(function (e) { return e.target; })
+        .sort(function (a, b) {
+          var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+          return ra.top - rb.top || ra.left - rb.left;
+        });
+      batch.forEach(function (item) { tileIo.unobserve(item); });
+      if (batch.length) playIn(batch);
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    projectItems.forEach(function (item) { tileIo.observe(item); });
+
+    // replay for newly revealed tiles after "Show all"
+    if (moreBtn) {
+      moreBtn.addEventListener("click", function () {
+        if (projectGrid.classList.contains("is-collapsed")) return;
+        var extras = visibleTiles().filter(function (item) {
+          return item.classList.contains("is-extra");
+        });
+        playIn(extras);
+      });
+    }
+  }
+
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
       filterBtns.forEach(function (b) {
@@ -113,6 +161,10 @@
       });
       if (filter === "all" && projectGrid) projectGrid.classList.add("is-collapsed");
       updateMore();
+      if (projAnim) {
+        visibleTiles().forEach(function (item) { tileIo.unobserve(item); });
+        playIn(visibleTiles());
+      }
     });
   });
 

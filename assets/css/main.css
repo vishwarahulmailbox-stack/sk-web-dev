@@ -1006,6 +1006,70 @@ section {
   display: none;
 }
 
+/* entrance animation (added by JS only when motion is allowed) */
+.project-grid.anim-ready .project-item {
+  opacity: 0;
+}
+
+.project-grid.anim-ready .project-item.is-in {
+  opacity: 1;
+  animation: projTileIn 0.75s cubic-bezier(0.22, 0.8, 0.24, 1) var(--d, 0ms) backwards;
+}
+
+.project-grid.anim-ready .project-item.is-in img {
+  animation: projImgIn 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) var(--d, 0ms) backwards;
+}
+
+@keyframes projTileIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.97);
+    clip-path: inset(14% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes projImgIn {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* hover: soft lift + brass hairline */
+.project-item {
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.project-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -18px rgba(33, 29, 26, 0.45);
+}
+
+.project-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+  z-index: 2;
+}
+
+.project-item:hover::before {
+  transform: scaleX(1);
+}
+
 .project-item--wide {
   grid-column: span 2;
   aspect-ratio: unset;
