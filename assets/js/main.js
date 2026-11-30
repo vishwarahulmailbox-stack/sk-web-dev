@@ -66,7 +66,7 @@
   var projectGrid = document.getElementById("project-grid");
   var moreWrap = document.querySelector(".projects-more");
   var moreBtn = document.getElementById("projects-more");
-  var INITIAL_COUNT = 12;
+  var INITIAL_COUNT = 14; // fills whole rows in the 4-column magazine grid
   var currentFilter = "all";
 
   projectItems.forEach(function (item, i) {
@@ -441,82 +441,32 @@
     });
   }
 
-  /* ---------- hero: floor plan folds up into the room ---------- */
-  var room = document.getElementById("room");
-  var roomToggle = document.getElementById("room-toggle");
-  var roomFigure = document.getElementById("hero-room");
-  if (room && roomToggle) {
-    var roomReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var FOLD_MS = 1700;
-    var trackTimer = null;
-
-    var setPlan = function (isPlan) {
-      room.classList.remove("is-tracking");
-      room.style.setProperty("--tilt-x", "0deg");
-      room.style.setProperty("--tilt-z", "0deg");
-      room.classList.toggle("is-plan", isPlan);
-      roomToggle.setAttribute("aria-pressed", isPlan ? "true" : "false");
-      roomToggle.textContent = isPlan ? "Build the room" : "Show the floor plan";
-      clearTimeout(trackTimer);
-      if (!isPlan) {
-        // switch to a snappy transition for pointer tilt once the fold has landed
-        trackTimer = setTimeout(function () {
-          room.classList.add("is-tracking");
-        }, roomReduce ? 0 : FOLD_MS);
-      }
-    };
-
-    roomToggle.addEventListener("click", function () {
-      setPlan(!room.classList.contains("is-plan"));
+  /* ---------- walkthrough "See all photos" -> filtered gallery ---------- */
+  document.querySelectorAll("[data-open-category]").forEach(function (link) {
+    link.addEventListener("click", function (ev) {
+      var cat = link.getAttribute("data-open-category");
+      var btn = document.querySelector('.filter-btn[data-filter="' + cat + '"]');
+      if (!btn) return;
+      ev.preventDefault();
+      btn.click();
+      var target = document.getElementById("projects");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
 
-    // one orchestrated moment: show the drawing briefly, then build the room
-    if (roomReduce) {
-      setPlan(false);
-    } else {
-      // build once the drawing is actually on screen (below the fold on phones)
-      var autoBuild = function () {
-        setTimeout(function () {
-          if (room.classList.contains("is-plan") && roomToggle.getAttribute("aria-pressed") === "false") {
-            setPlan(false);
-          }
-        }, 700);
-      };
-      if ("IntersectionObserver" in window) {
-        var roomIo = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) {
-            roomIo.disconnect();
-            autoBuild();
-          }
-        }, { threshold: 0.45 });
-        roomIo.observe(room.parentNode);
-      } else {
-        autoBuild();
-      }
-    }
-
-    // gentle tilt that follows the pointer (fine pointers only)
-    var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (finePointer && !roomReduce && roomFigure) {
-      var heroEl = document.getElementById("hero") || roomFigure;
-      var raf = null;
-      heroEl.addEventListener("pointermove", function (ev) {
-        if (!room.classList.contains("is-tracking")) return;
-        var r = roomFigure.getBoundingClientRect();
-        var nx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
-        var ny = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        nx = Math.max(-1, Math.min(1, nx));
-        ny = Math.max(-1, Math.min(1, ny));
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          room.style.setProperty("--tilt-z", (nx * 9).toFixed(2) + "deg");
-          room.style.setProperty("--tilt-x", (-ny * 6).toFixed(2) + "deg");
-        });
+  /* ---------- services index: hover / focus shows that service's photo ---------- */
+  var serviceCards = document.querySelectorAll(".services-track .service-card");
+  if (serviceCards.length) {
+    var setService = function (card) {
+      serviceCards.forEach(function (c) {
+        c.classList.toggle("is-active", c === card);
       });
-      heroEl.addEventListener("pointerleave", function () {
-        room.style.setProperty("--tilt-x", "0deg");
-        room.style.setProperty("--tilt-z", "0deg");
-      });
-    }
+    };
+    serviceCards.forEach(function (card) {
+      card.setAttribute("tabindex", "0");
+      card.addEventListener("mouseenter", function () { setService(card); });
+      card.addEventListener("focus", function () { setService(card); });
+    });
+    setService(serviceCards[0]);
   }
 })();
