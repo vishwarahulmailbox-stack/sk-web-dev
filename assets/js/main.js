@@ -415,4 +415,108 @@
         });
     });
   }
+
+  /* ---------- project tiles: 3D tilt toward the pointer ---------- */
+  var tiltGrid = document.getElementById("project-grid");
+  var tiltOk = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (tiltGrid && tiltOk) {
+    tiltGrid.classList.add("can-tilt");
+    tiltGrid.querySelectorAll(".project-item").forEach(function (tile) {
+      tile.addEventListener("pointermove", function (ev) {
+        var r = tile.getBoundingClientRect();
+        var px = (ev.clientX - r.left) / r.width;
+        var py = (ev.clientY - r.top) / r.height;
+        tile.classList.add("is-tilting");
+        tile.style.setProperty("--ry", ((px - 0.5) * 10).toFixed(2) + "deg");
+        tile.style.setProperty("--rx", ((0.5 - py) * 8).toFixed(2) + "deg");
+        tile.style.setProperty("--gx", (px * 100).toFixed(1) + "%");
+        tile.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+      tile.addEventListener("pointerleave", function () {
+        tile.classList.remove("is-tilting");
+        tile.style.removeProperty("--rx");
+        tile.style.removeProperty("--ry");
+      });
+    });
+  }
+
+  /* ---------- hero: floor plan folds up into the room ---------- */
+  var room = document.getElementById("room");
+  var roomToggle = document.getElementById("room-toggle");
+  var roomFigure = document.getElementById("hero-room");
+  if (room && roomToggle) {
+    var roomReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var FOLD_MS = 1700;
+    var trackTimer = null;
+
+    var setPlan = function (isPlan) {
+      room.classList.remove("is-tracking");
+      room.style.setProperty("--tilt-x", "0deg");
+      room.style.setProperty("--tilt-z", "0deg");
+      room.classList.toggle("is-plan", isPlan);
+      roomToggle.setAttribute("aria-pressed", isPlan ? "true" : "false");
+      roomToggle.textContent = isPlan ? "Build the room" : "Show the floor plan";
+      clearTimeout(trackTimer);
+      if (!isPlan) {
+        // switch to a snappy transition for pointer tilt once the fold has landed
+        trackTimer = setTimeout(function () {
+          room.classList.add("is-tracking");
+        }, roomReduce ? 0 : FOLD_MS);
+      }
+    };
+
+    roomToggle.addEventListener("click", function () {
+      setPlan(!room.classList.contains("is-plan"));
+    });
+
+    // one orchestrated moment: show the drawing briefly, then build the room
+    if (roomReduce) {
+      setPlan(false);
+    } else {
+      // build once the drawing is actually on screen (below the fold on phones)
+      var autoBuild = function () {
+        setTimeout(function () {
+          if (room.classList.contains("is-plan") && roomToggle.getAttribute("aria-pressed") === "false") {
+            setPlan(false);
+          }
+        }, 700);
+      };
+      if ("IntersectionObserver" in window) {
+        var roomIo = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) {
+            roomIo.disconnect();
+            autoBuild();
+          }
+        }, { threshold: 0.45 });
+        roomIo.observe(room.parentNode);
+      } else {
+        autoBuild();
+      }
+    }
+
+    // gentle tilt that follows the pointer (fine pointers only)
+    var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (finePointer && !roomReduce && roomFigure) {
+      var heroEl = document.getElementById("hero") || roomFigure;
+      var raf = null;
+      heroEl.addEventListener("pointermove", function (ev) {
+        if (!room.classList.contains("is-tracking")) return;
+        var r = roomFigure.getBoundingClientRect();
+        var nx = (ev.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        var ny = (ev.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        nx = Math.max(-1, Math.min(1, nx));
+        ny = Math.max(-1, Math.min(1, ny));
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          room.style.setProperty("--tilt-z", (nx * 9).toFixed(2) + "deg");
+          room.style.setProperty("--tilt-x", (-ny * 6).toFixed(2) + "deg");
+        });
+      });
+      heroEl.addEventListener("pointerleave", function () {
+        room.style.setProperty("--tilt-x", "0deg");
+        room.style.setProperty("--tilt-z", "0deg");
+      });
+    }
+  }
 })();
