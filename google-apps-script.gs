@@ -1,5 +1,5 @@
 /**
- * S K Enterprises — Contact form email sender
+ * SK Interior LLP — Contact form email sender
  * ---------------------------------------------
  * This script receives the website's contact form submission and sends
  * an email straight from your Gmail account, with the visitor's address
@@ -9,13 +9,13 @@
  * SETUP (about 5 minutes, no coding needed beyond copy-paste):
  *
  * 1. Go to https://script.google.com while logged into the Gmail account
- *    you want enquiries to arrive in (e.g. skbusiness576@gmail.com).
+ *    you want enquiries to arrive in (e.g. sales@skinteriorllp.com).
  * 2. Click "New project".
  * 3. Delete any placeholder code in the editor, then paste this whole file.
  * 4. Update the RECIPIENT_EMAIL constant below if needed (defaults to
- *    skbusiness576@gmail.com).
+ *    sales@skinteriorllp.com).
  * 5. Click the Save icon (or Ctrl/Cmd+S), give the project a name like
- *    "SK Enterprises Contact Form".
+ *    "SK Interior LLP Contact Form".
  * 6. Click "Deploy" (top right) -> "New deployment".
  * 7. Click the gear icon next to "Select type" and choose "Web app".
  * 8. Fill in:
@@ -41,7 +41,7 @@
  * Deploy -> Manage deployments -> Edit (pencil) -> New version -> Deploy.
  */
 
-var RECIPIENT_EMAIL = "skbusiness576@gmail.com";
+var RECIPIENT_EMAIL = "sales@skinteriorllp.com";
 
 function doPost(e) {
   try {
@@ -54,7 +54,7 @@ function doPost(e) {
     var subject = "New website enquiry from " + (name || "a visitor");
 
     var body =
-      "You have a new enquiry from the S K Enterprises website.\n\n" +
+      "You have a new enquiry from the SK Interior LLP website.\n\n" +
       "Name: " + (name || "-") + "\n" +
       "Email: " + (email || "-") + "\n" +
       "Phone: " + (phone || "-") + "\n\n" +
