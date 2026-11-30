@@ -1,6 +1,6 @@
-# S K Enterprises — Website
+# SK Interior LLP — Website
 
-A ground-up rebuild of the S K Enterprises marketing site. No Mobirise, no Bootstrap, no third-party builder — plain, hand-written HTML/CSS/JS that you fully own and can edit directly.
+A ground-up rebuild of the SK Interior LLP marketing site. No Mobirise, no Bootstrap, no third-party builder — plain, hand-written HTML/CSS/JS that you fully own and can edit directly.
 
 ## What's in here
 

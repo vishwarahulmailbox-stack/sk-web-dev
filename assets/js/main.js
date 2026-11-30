@@ -307,7 +307,7 @@
         .catch(function () {
           formSubmit.disabled = false;
           formSubmit.textContent = originalLabel;
-          formStatus.textContent = "Something went wrong — please email us directly at skbusiness576@gmail.com.";
+          formStatus.textContent = "Something went wrong — please email us directly at sales@skinteriorllp.com.";
         });
     });
   }
