@@ -14,9 +14,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/main.css?v=10">
+  <link rel="stylesheet" href="assets/css/main.css?v=14">
 </head>
 <body>
 
@@ -49,17 +49,112 @@
 
   <main id="top">
 
-    <!-- ============ Hero ============ -->
-    <section class="hero" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">Interior turnkey projects in Mumbai, since 2006</p>
-          <h1>We draw it, build it and hand you the keys.</h1>
-          <p class="hero-lede">One team takes your home, office or clinic from the first floor plan to the final handover &mdash; design, civil work, carpentry, lighting and finishing, without you chasing five contractors.</p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">See our projects</a>
-            <a href="#contact" class="btn btn-ghost btn-on-dark">Plan a site visit</a>
+    <!-- ============ Hero: 3D walkthrough ============ -->
+    <section class="walk" id="walk">
+      <div class="walk-sticky">
+        <img class="walk-poster" src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="" width="1600" height="1200" fetchpriority="high">
+        <canvas id="walk-canvas" class="walk-canvas" aria-hidden="true"></canvas>
+        <div class="walk-shade" aria-hidden="true"></div>
+
+        <div class="container walk-ui">
+          <div class="walk-step walk-step--intro is-active">
+            <p class="walk-kicker">Interior turnkey projects in Mumbai, since 2006</p>
+            <h1>Walk through the spaces we&rsquo;ve built.</h1>
+            <p class="walk-lede">Scroll to step inside six of our recent projects &mdash; homes, a clubhouse, a lobby and a 1,25,000 sq ft office &mdash; each designed and delivered end to end by one team.</p>
+            <p class="walk-cue"><span aria-hidden="true"></span>Scroll to walk in</p>
           </div>
+          <article class="walk-step" data-photo="assets/images/projects/newa-bhakti-1450-1.jpg">
+            <p class="walk-type">Residence</p>
+            <h2>804, Newa Bhakti Park</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Airoli</dd></div>
+              <div><dt>Area</dt><dd>1,450 sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹70 Lakhs</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="newa-bhakti">See all photos</a>
+          </article>
+          <article class="walk-step" data-photo="assets/images/projects/duplex-airoli-3800-1.jpg">
+            <p class="walk-type">Residence</p>
+            <h2>Duplex Flat</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Airoli</dd></div>
+              <div><dt>Area</dt><dd>3,800 sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹2.5 Cr</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="duplex-airoli">See all photos</a>
+          </article>
+          <article class="walk-step" data-photo="assets/images/projects/sheth-montana-2050-1.jpg">
+            <p class="walk-type">Residence</p>
+            <h2>Sheth Montana</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Mulund</dd></div>
+              <div><dt>Area</dt><dd>2,050 sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹1.5 Cr</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="sheth-montana">See all photos</a>
+          </article>
+          <article class="walk-step" data-photo="assets/images/projects/clubhouse-newa-8000-1.jpg">
+            <p class="walk-type">Hospitality</p>
+            <h2>Clubhouse</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Newa Bhakti Park</dd></div>
+              <div><dt>Area</dt><dd>8,000+ sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹3 Cr</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="clubhouse">See all photos</a>
+          </article>
+          <article class="walk-step" data-photo="assets/images/projects/lobby-newa-2500-1.jpg">
+            <p class="walk-type">Commercial</p>
+            <h2>B Wing Lobby</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Newa Bhakti Park</dd></div>
+              <div><dt>Area</dt><dd>2,500 sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹1.2 Cr</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="lobby">See all photos</a>
+          </article>
+          <article class="walk-step" data-photo="assets/images/projects/sbi-office-125000-1.jpg">
+            <p class="walk-type">Corporate office</p>
+            <h2>SBI Office</h2>
+            <dl class="walk-facts">
+              <div><dt>Location</dt><dd>Newa BKC</dd></div>
+              <div><dt>Area</dt><dd>1,25,000 sq ft</dd></div>
+              <div><dt>Project value</dt><dd>₹12.75 Cr</dd></div>
+            </dl>
+            <a class="walk-more" href="#projects" data-open-category="sbi-office">See all photos</a>
+          </article>
+          <article class="walk-step walk-step--end" data-side="end" data-photo="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp">
+            <p class="walk-type">Next project</p>
+            <h2>Your space could be the next one on this wall.</h2>
+            <p class="walk-end-lede">Tell us about your home, office or clinic. We&rsquo;ll visit, measure, design and build &mdash; and hand you the keys.</p>
+            <div class="walk-end-actions">
+              <a href="#contact" class="btn btn-primary">Plan a site visit</a>
+              <a href="#projects" class="btn btn-ghost">See all projects</a>
+            </div>
+          </article>
+        </div>
+
+        <nav class="walk-rail" aria-label="Jump to a project in the walkthrough">
+          <ol>
+          <li><a href="#projects"><span class="walk-rail-label">804, Newa Bhakti Park</span></a></li>
+          <li><a href="#projects"><span class="walk-rail-label">Duplex Flat</span></a></li>
+          <li><a href="#projects"><span class="walk-rail-label">Sheth Montana</span></a></li>
+          <li><a href="#projects"><span class="walk-rail-label">Clubhouse</span></a></li>
+          <li><a href="#projects"><span class="walk-rail-label">B Wing Lobby</span></a></li>
+          <li><a href="#projects"><span class="walk-rail-label">SBI Office</span></a></li>
+          <li><a href="#contact"><span class="walk-rail-label">Your space</span></a></li>
+          </ol>
+        </nav>
+        <div class="walk-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ============ Intro + numbers ============ -->
+    <section class="intro-band">
+      <div class="container intro-grid">
+        <h2 class="intro-title">We draw it, build it and hand you the keys.</h2>
+        <div>
+          <p class="intro-copy">One team takes your home, office or clinic from the first floor plan to the final handover &mdash; design, civil work, carpentry, lighting and finishing, without you chasing five contractors.</p>
           <dl class="hero-stats">
             <div>
               <dt class="stat-label">Years of practice</dt>
@@ -75,56 +170,6 @@
             </div>
           </dl>
         </div>
-
-        <figure class="hero-room" id="hero-room">
-          <div class="room-stage">
-            <div class="room is-plan" id="room">
-              <div class="room-floor">
-                <svg class="room-plan" viewBox="0 0 400 400" aria-hidden="true">
-                  <g class="plan-walls">
-                    <path d="M4 4 H396 V396"/>
-                  </g>
-                  <g class="plan-furniture">
-                    <rect x="62" y="168" width="196" height="150" rx="3" class="plan-rug"/>
-                    <path d="M70 330 h160 v-34 h-128 v-104 h-32 z"/>
-                    <circle cx="170" cy="250" r="26"/>
-                    <rect x="268" y="52" width="92" height="58" rx="4"/>
-                    <rect x="274" y="34" width="20" height="12" rx="2"/>
-                    <rect x="304" y="34" width="20" height="12" rx="2"/>
-                    <rect x="334" y="34" width="20" height="12" rx="2"/>
-                    <rect x="274" y="116" width="20" height="12" rx="2"/>
-                    <rect x="304" y="116" width="20" height="12" rx="2"/>
-                    <rect x="334" y="116" width="20" height="12" rx="2"/>
-                    <rect x="300" y="190" width="80" height="16" rx="2"/>
-                    <path d="M396 300 a70 70 0 0 0 -70 70" class="plan-door"/>
-                  </g>
-                  <g class="plan-dims">
-                    <path d="M24 384 H376 M24 378 v12 M376 378 v12"/>
-                    <path d="M16 24 V376 M10 24 h12 M10 376 h12"/>
-                  </g>
-                  <text x="200" y="378" text-anchor="middle">22&prime; 6&Prime;</text>
-                  <text x="314" y="88" text-anchor="middle">Dining</text>
-                  <text x="214" y="196" text-anchor="middle">Living</text>
-                </svg>
-              </div>
-              <div class="blk blk--sofa" style="--x:17.5%;--y:74%;--bw:40%;--bd:8.5%;--bh:.075"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
-              <div class="blk blk--sofa" style="--x:17.5%;--y:48%;--bw:8%;--bd:26%;--bh:.075"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
-              <div class="blk blk--oak blk--round" style="--x:36%;--y:56%;--bw:13%;--bd:13%;--bh:.045"><i class="blk-top"></i></div>
-              <div class="blk blk--oak" style="--x:67%;--y:13%;--bw:23%;--bd:14.5%;--bh:.07"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
-              <div class="blk blk--stone" style="--x:75%;--y:47.5%;--bw:20%;--bd:4%;--bh:.09"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
-              <div class="room-wall room-wall--back">
-                <img src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="" width="1200" height="900" loading="eager" decoding="async">
-              </div>
-              <div class="room-wall room-wall--side">
-                <img src="assets/images/projects/sheth-montana-2050-1.jpg" alt="" loading="eager" decoding="async">
-              </div>
-            </div>
-          </div>
-          <figcaption class="room-caption">
-            <span class="room-caption__text" id="room-caption-text">A Newa Bhakti Park living room, from floor plan to finished space.</span>
-            <button type="button" class="room-toggle" id="room-toggle" aria-pressed="false">Show the floor plan</button>
-          </figcaption>
-        </figure>
       </div>
     </section>
 
@@ -1059,7 +1104,7 @@
         <div class="footer-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="#projects">Projects</a></li>
+            <li><a href="#projects"><span class="walk-rail-label">Projects</span></a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#clients">Clients</a></li>
             <li><a href="#about">About us</a></li>
@@ -1088,6 +1133,7 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=10"></script>
+  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/walk.min.js?v=1" defer></script>
 </body>
 </html>

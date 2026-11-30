@@ -68,3 +68,21 @@ then open `http://localhost:8000` in your browser.
 - **Text:** edit directly inside `index.html` — it's plain HTML, organized into clearly commented sections (`<!-- ============ Hero ============ -->` etc.).
 - **Colors/fonts:** all defined once at the top of `assets/css/main.css` under `:root` — change a value there and it updates everywhere.
 - **Adding a project photo:** drop the image into `assets/images/`, then copy an existing `.project-item` block in the Projects section and update the `src`, `alt`, `data-category`, and `.project-tag` text.
+
+## 3D walkthrough (hero)
+
+The hero is a scroll-driven 3D gallery built with [three.js](https://threejs.org).
+
+- Source: `src/walk.js`
+- Browser bundle (committed): `assets/js/walk.min.js`
+- Captions, project names and photos come from the `.walk-step` blocks in `index.html`
+  (`data-photo` sets the photo on each wall), so text edits don't need a rebuild.
+
+Rebuild the bundle after changing `src/walk.js`:
+
+```bash
+npm install three esbuild
+npx esbuild src/walk.js --bundle --minify --format=iife --target=es2018 --legal-comments=none --outfile=assets/js/walk.min.js
+```
+
+Without WebGL the page falls back to a photo with the same scroll captions.
