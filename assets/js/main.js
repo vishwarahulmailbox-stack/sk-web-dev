@@ -235,12 +235,64 @@
       var amount = card ? card.getBoundingClientRect().width + 22 : 320;
       testiTrack.scrollBy({ left: dir * amount, behavior: "smooth" });
     };
+    /* auto-advance one card every few seconds; loops back to the start.
+       Pauses on hover, touch, keyboard focus, when off-screen or tab hidden. */
+    var AUTO_DELAY = 4000;
+    var autoTimer = null;
+    var paused = false;
+    var inView = false;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    var advance = function () {
+      var maxLeft = testiTrack.scrollWidth - testiTrack.clientWidth;
+      if (testiTrack.scrollLeft >= maxLeft - 4) {
+        testiTrack.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        scrollByCard(1);
+      }
+    };
+    var stopAuto = function () {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    };
+    var startAuto = function () {
+      stopAuto();
+      if (reduceMotion || paused || !inView || document.hidden) return;
+      autoTimer = setInterval(advance, AUTO_DELAY);
+    };
+
     prevBtn.addEventListener("click", function () {
       scrollByCard(-1);
+      startAuto();
     });
     nextBtn.addEventListener("click", function () {
       scrollByCard(1);
+      startAuto();
     });
+
+    var pause = function () { paused = true; stopAuto(); };
+    var resume = function () { paused = false; startAuto(); };
+    testiTrack.addEventListener("mouseenter", pause);
+    testiTrack.addEventListener("mouseleave", resume);
+    testiTrack.addEventListener("focusin", pause);
+    testiTrack.addEventListener("focusout", resume);
+    testiTrack.addEventListener("touchstart", pause, { passive: true });
+    testiTrack.addEventListener("touchend", function () {
+      setTimeout(resume, AUTO_DELAY);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", startAuto);
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        startAuto();
+      }, { threshold: 0.3 }).observe(testiTrack);
+    } else {
+      inView = true;
+      startAuto();
+    }
   }
 
   /* ---------- services carousel controls ---------- */
