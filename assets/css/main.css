@@ -1,31 +1,41 @@
 /* ==========================================================================
-   SK Interior LLP — Interior Turnkey Solutions
-   Design system: warm espresso ink, plaster stone, brass + deep teal accents.
-   Display: Fraunces (sparingly) · Body: Inter · Technical: JetBrains Mono
-   Signature device: dimension-line / corner-bracket frames (drafting motif)
+   SK Interior LLP — Interior turnkey projects, Mumbai
+   Design system "Plan to possession": night-navy blueprint + logo aqua,
+   cool plaster neutrals, one warm oak note for material.
+   Display: Bricolage Grotesque · Body: Hanken Grotesk
+   Signature: the hero floor plan folds up into a 3D room.
    ========================================================================== */
 
 :root {
-  --ink: #211d1a;
-  --ink-soft: #46403a;
-  --ink-faint: #6b645b; /* solid tone: keeps small labels readable (4.5:1) */
-  --stone: #e9e3d4;
-  --stone-deep: #ddd4bd;
-  --paper: #fbf9f4;
-  --paper-dim: #f3efe4;
-  --brass: #a9814a;
-  --brass-light: #c9a877;
-  --brass-text: #7a5a2e;
-  --whatsapp: #2fa84f;
-  --teal: #1f5c52;
-  --teal-deep: #143b34;
-  --line: rgba(33, 29, 26, 0.15);
-  --line-strong: rgba(33, 29, 26, 0.3);
-  --shadow: 0 30px 60px -20px rgba(33, 29, 26, 0.25);
+  /* brand */
+  --navy: #0e1e36;
+  --blueprint: #16304f;
+  --blueprint-line: rgba(53, 181, 170, 0.22);
+  --aqua: #35b5aa;
+  --aqua-soft: #9adbd4;
+  --oak: #b7865b;
 
-  --font-display: "Fraunces", "Iowan Old Style", serif;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* semantic (names kept so every section re-themes from here) */
+  --ink: #0e1e36;
+  --ink-soft: #3b4a5e;
+  --ink-faint: #56657a; /* 4.5:1 on --stone */
+  --stone: #e6ebe9;
+  --stone-deep: #d5dedb;
+  --paper: #f7f9f8;
+  --paper-dim: #eef2f0;
+  --brass: #35b5aa;
+  --brass-light: #9adbd4;
+  --brass-text: #17675f;
+  --whatsapp: #2fa84f;
+  --teal: #17756d;
+  --teal-deep: #13294a;
+  --line: rgba(14, 30, 54, 0.13);
+  --line-strong: rgba(14, 30, 54, 0.26);
+  --shadow: 0 34px 60px -28px rgba(14, 30, 54, 0.45);
+
+  --font-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --container: 1600px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
@@ -87,9 +97,9 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -134,10 +144,10 @@ button {
 /* ---------- eyebrow / mono labels ---------- */
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.005em;
   color: var(--teal);
   display: inline-flex;
   align-items: center;
@@ -153,6 +163,7 @@ button {
 
 .mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- dimension-line / corner-bracket frame (signature device) ---------- */
@@ -194,8 +205,8 @@ button {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
   padding: 0.45em 0.8em;
   border: 1px solid var(--line-strong);
 }
@@ -216,11 +227,12 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.95em 1.6em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.005em;
+  padding: 0.9em 1.5em;
+  min-height: 48px;
   border: 1px solid var(--ink);
   border-radius: 999px;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
@@ -228,13 +240,14 @@ button {
 }
 
 .btn-primary {
-  background: var(--teal-deep);
-  color: var(--paper);
+  background: var(--aqua);
+  border-color: var(--aqua);
+  color: var(--navy);
 }
 
 .btn-primary:hover {
-  background: var(--teal);
-  border-color: var(--teal);
+  background: var(--aqua-soft);
+  border-color: var(--aqua-soft);
   transform: translateY(-2px);
 }
 
@@ -270,15 +283,27 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  background: rgba(233, 227, 212, 0.88);
-  backdrop-filter: blur(10px);
+  background: rgba(14, 30, 54, 0.93);
+  backdrop-filter: blur(12px);
+  color: #e9f1f0;
   border-bottom: 1px solid transparent;
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .site-header.is-scrolled {
-  border-bottom-color: var(--line);
-  background: rgba(233, 227, 212, 0.97);
+  border-bottom-color: rgba(154, 219, 212, 0.18);
+  background: rgba(14, 30, 54, 0.96);
+}
+
+.site-header .btn-ghost {
+  color: #e9f1f0;
+  border-color: rgba(233, 241, 240, 0.35);
+}
+
+.site-header .btn-ghost:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+  color: var(--navy);
 }
 
 .nav-inner {
@@ -313,8 +338,8 @@ button {
 }
 
 .nav-links a {
-  font-size: 0.92rem;
-  color: var(--ink-soft);
+  font-size: 0.95rem;
+  color: rgba(233, 241, 240, 0.78);
   position: relative;
   padding: 0.3rem 0;
 }
@@ -331,7 +356,7 @@ button {
 }
 
 .nav-links a:hover {
-  color: var(--ink);
+  color: #fff;
 }
 
 .nav-links a:hover::after {
@@ -356,98 +381,442 @@ button {
 .nav-toggle span {
   width: 22px;
   height: 2px;
-  background: var(--ink);
+  background: #e9f1f0;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 /* ==========================================================================
-   Hero
+   Hero — the floor plan folds up into the finished room
    ========================================================================== */
 
 .hero {
-  padding: 168px 0 96px;
+  --hero-ink: #f2f7f6;
+  --hero-soft: rgba(233, 241, 240, 0.74);
+  background: var(--navy);
+  color: var(--hero-ink);
+  padding: 148px 0 104px;
   position: relative;
   overflow: hidden;
+  isolation: isolate;
 }
 
+/* blueprint sheet: fine 24px grid + 120px major grid, fading toward the copy */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  opacity: 0.5;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
-  pointer-events: none;
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(rgba(53, 181, 170, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 181, 170, 0.07) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  mask-image: radial-gradient(ellipse 70% 90% at 72% 50%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 90% at 72% 50%, #000 30%, transparent 80%);
 }
 
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: clamp(1.5rem, 3.5vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
 }
 
+.hero-kicker {
+  color: var(--aqua-soft);
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 1.1rem;
+}
+
 .hero-copy h1 {
-  font-size: clamp(2.6rem, 4.6vw, 4.4rem);
-  margin: 1.1rem 0 1.5rem;
+  font-size: clamp(2.7rem, 5.2vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--hero-ink);
+  max-width: 12.5ch;
+  margin: 0 0 1.6rem;
+  text-wrap: balance;
 }
 
-.hero-copy h1 em {
-  font-style: italic;
-  color: var(--teal);
-}
-
-.hero-copy p {
-  font-size: 1.08rem;
-  color: var(--ink-soft);
+.hero-lede {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: var(--hero-soft);
   max-width: 46ch;
   margin-bottom: 2.2rem;
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
-  margin-bottom: 3rem;
+  margin-bottom: 3.2rem;
+}
+
+.hero .btn-on-dark {
+  color: var(--hero-ink);
+  border-color: rgba(233, 241, 240, 0.35);
+}
+
+.hero .btn-on-dark:hover {
+  background: var(--hero-ink);
+  border-color: var(--hero-ink);
+  color: var(--navy);
 }
 
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, auto);
-  gap: 2.2rem;
-  border-top: 1px solid var(--line-strong);
+  justify-content: start;
+  gap: clamp(1.6rem, 3vw, 3rem);
+  margin: 0;
   padding-top: 1.6rem;
-  width: fit-content;
+  border-top: 1px solid rgba(154, 219, 212, 0.25);
+}
+
+.hero-stats > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats dd {
+  margin: 0;
+  order: -1;
 }
 
 .stat-num {
-  font-family: var(--font-mono);
-  font-size: 1.7rem;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--hero-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 0.76rem;
-  color: var(--ink-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  color: var(--aqua-soft);
+  margin-top: 0.45rem;
 }
 
-.hero-media {
+/* ---------- the room ---------- */
+
+.hero-room {
+  margin: 0;
   position: relative;
 }
 
-.hero-media .spec-frame {
-  aspect-ratio: 3 / 4;
+.room-stage {
+  --w: clamp(230px, 25vw, 400px);
+  height: calc(var(--w) * 1.72);
+  perspective: 2200px;
+  display: grid;
+  place-items: center;
 }
 
-.hero-media .spec-frame__media {
+.room {
+  --ease-fold: cubic-bezier(0.7, 0, 0.2, 1);
+  width: var(--w);
+  height: var(--w);
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--w) * 0.22)) rotateX(calc(57deg + var(--tilt-x, 0deg))) rotateZ(calc(-40deg + var(--tilt-z, 0deg)));
+  transition: transform 1.7s var(--ease-fold);
+  will-change: transform;
+}
+
+.room.is-tracking {
+  transition: transform 0.35s ease-out;
+}
+
+/* flat drawing: floor + both elevations laid out like an unfolded box */
+.room.is-plan {
+  transform: translate(calc(var(--w) * -0.3), calc(var(--w) * 0.3)) scale(0.62);
+}
+
+.room-floor {
+  position: absolute;
+  inset: 0;
+  background-color: var(--blueprint);
+  background-image:
+    linear-gradient(rgba(53, 181, 170, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 181, 170, 0.12) 1px, transparent 1px);
+  background-size: 10% 10%;
+  box-shadow: 0 0 0 1px rgba(154, 219, 212, 0.5), 30px 40px 80px rgba(0, 0, 0, 0.45);
+}
+
+.room-plan {
+  width: 100%;
   height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.room-plan path,
+.room-plan rect,
+.room-plan circle {
+  fill: none;
+  stroke: var(--aqua);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.room-plan .plan-walls path {
+  stroke: var(--aqua-soft);
+  stroke-width: 5;
+}
+
+.room-plan .plan-rug {
+  stroke-dasharray: 5 5;
+  stroke-opacity: 0.7;
+}
+
+.room-plan .plan-door {
+  stroke-dasharray: 3 4;
+}
+
+.room-plan .plan-dims path {
+  stroke: var(--aqua-soft);
+  stroke-width: 1;
+  stroke-opacity: 0.7;
+}
+
+.room-plan text {
+  fill: var(--aqua-soft);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* furniture blocks: flat in the drawing, extruded once the room is built */
+.blk {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--bw);
+  height: var(--bd);
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.blk i {
+  position: absolute;
+  display: block;
+  transition: transform 1.1s var(--ease-fold) 0.9s, opacity 0.6s ease 0.9s;
+}
+
+.blk-top {
+  inset: 0;
+  transform: translateZ(calc(var(--w) * var(--bh)));
+  background: var(--top);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.blk--round .blk-top {
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 0 calc(var(--w) * 0.012) rgba(0, 0, 0, 0.12);
+}
+
+.blk-front {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: calc(var(--w) * var(--bh));
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  background: var(--side-a);
+}
+
+.blk-left {
+  right: 100%;
+  top: 0;
+  width: calc(var(--w) * var(--bh));
+  height: 100%;
+  transform-origin: right center;
+  transform: rotateY(90deg);
+  background: var(--side-b);
+}
+
+.blk--sofa {
+  --top: #e3d9ca;
+  --side-a: #c9bca8;
+  --side-b: #b5a891;
+}
+
+.blk--oak {
+  --top: #c39466;
+  --side-a: #a2764c;
+  --side-b: #8e663f;
+}
+
+.blk--stone {
+  --top: #eef2f0;
+  --side-a: #c7cfcc;
+  --side-b: #b2bcb8;
+}
+
+.room.is-plan .blk i {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.35s;
+}
+
+.room.is-plan .blk-top {
+  transform: none;
+}
+
+.room.is-plan .blk-front {
+  transform: rotateX(90deg) scaleY(0);
+}
+
+.room.is-plan .blk-left {
+  transform: rotateY(90deg) scaleX(0);
+}
+
+.room-wall {
+  position: absolute;
+  overflow: hidden;
+  background: var(--blueprint);
+  box-shadow: inset 0 0 0 1px rgba(154, 219, 212, 0.55);
+  transition: transform 1.7s var(--ease-fold);
+  backface-visibility: hidden;
+}
+
+.room-wall img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity 0.9s ease 0.6s;
+}
+
+.room-wall--back {
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: calc(var(--w) * 0.68);
+  transform-origin: bottom center;
+  transform: rotateX(-90deg);
+}
+
+.room-wall--back img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.room-wall--side {
+  left: 100%;
+  top: 0;
+  width: calc(var(--w) * 0.68);
+  height: 100%;
+  transform-origin: left center;
+  transform: rotateY(-90deg);
+}
+
+/* the side wall's box runs sideways, so the photo is turned to stand upright */
+.room-wall--side img {
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 0.68);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.room.is-plan .room-wall {
+  transform: none;
+}
+
+.room.is-plan .room-wall img {
+  opacity: 0;
+  transition-delay: 0s;
+  transition-duration: 0.4s;
+}
+
+/* elevation drawing shown on the flat walls */
+.room-wall::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border: 1px dashed rgba(154, 219, 212, 0.55);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.room.is-plan .room-wall::after {
+  opacity: 1;
+}
+
+.room-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(154, 219, 212, 0.2);
+  color: var(--hero-soft);
+  font-size: 0.92rem;
+}
+
+.room-toggle {
+  min-height: 44px;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  border: 1px solid rgba(154, 219, 212, 0.5);
+  background: transparent;
+  color: var(--aqua-soft);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.room-toggle:hover {
+  background: var(--aqua);
+  border-color: var(--aqua);
+  color: var(--navy);
+}
+
+.hero :focus-visible {
+  outline-color: var(--aqua);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    padding: 128px 0 72px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .room-stage {
+    --w: min(52vw, 340px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 112px 0 56px;
+  }
+  .hero-copy h1 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+  }
+  .hero-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+  }
+  .room-stage {
+    --w: 54vw;
+  }
 }
 
 /* ==========================================================================
@@ -471,8 +840,7 @@ button {
 .strip-track span {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.005em;
   padding: 1.1rem 2.2rem;
   display: inline-flex;
   align-items: center;
@@ -568,11 +936,17 @@ section {
   font-size: 1.02rem;
 }
 
+.about-body h2 {
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  margin: 0.9rem 0 1.4rem;
+}
+
 .about-body p:first-of-type {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.24rem;
+  font-weight: 500;
   color: var(--ink);
-  line-height: 1.45;
+  line-height: 1.5;
+  max-width: 54ch;
 }
 
 .founder-line {
@@ -695,8 +1069,7 @@ section {
   font-weight: 600;
   font-size: 1rem;
   color: var(--teal);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.005em;
   margin-bottom: 0.7rem;
 }
 
@@ -951,8 +1324,7 @@ section {
 .filter-btn {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.005em;
   padding: 0.6em 1.1em;
   border: 1px solid var(--line-strong);
   background: transparent;
@@ -1083,7 +1455,7 @@ section {
   color: var(--paper);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.005em;
   padding: 0.35em 0.65em;
   max-width: calc(100% - 1.4rem);
   line-height: 1.45;
@@ -1101,7 +1473,7 @@ section {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(33, 29, 26, 0.18);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, 0.22), transparent 55%), rgba(14, 30, 54, 0.12);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
@@ -1137,9 +1509,13 @@ section {
   background: var(--stone);
 }
 
+#services {
+  background: var(--paper);
+}
+
 .ongoing-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1rem;
 }
 
@@ -1171,8 +1547,7 @@ section {
   color: var(--teal);
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.005em;
 }
 
 .ongoing-dot {
@@ -1211,7 +1586,7 @@ section {
    ========================================================================== */
 
 .clients {
-  background: var(--paper);
+  background: var(--stone);
 }
 
 /* one framed panel, four equal cells divided by hairlines */
@@ -1277,8 +1652,7 @@ section {
 .client-sector {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.005em;
   color: var(--brass-text);
 }
 
@@ -1394,7 +1768,7 @@ section {
 .lightbox-caption {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.005em;
   color: rgba(251, 249, 244, 0.75);
   text-align: center;
 }
@@ -1457,7 +1831,12 @@ section {
    ========================================================================== */
 
 .why {
-  background: var(--teal-deep);
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(var(--blueprint-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: -1px -1px;
   color: var(--paper);
 }
 
@@ -1564,9 +1943,8 @@ section {
 
 .team-role {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
   color: var(--brass-text);
   margin-bottom: 1rem;
   display: block;
@@ -1826,9 +2204,8 @@ a.info-icon--address:hover {
 
 .info-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
   color: var(--ink-faint);
   margin-bottom: 0.25rem;
 }
@@ -1872,9 +2249,8 @@ a.info-icon--address:hover {
 .form-row label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
   color: var(--ink-soft);
   margin-bottom: 0.5rem;
 }
@@ -1969,9 +2345,8 @@ a.info-icon--address:hover {
 
 .footer-col h4 {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
   color: var(--brass-light);
   margin-bottom: 1.1rem;
 }
@@ -2008,15 +2383,6 @@ a.info-icon--address:hover {
    ========================================================================== */
 
 @media (max-width: 1080px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-media {
-    order: -1;
-    max-width: 480px;
-  }
-
   .about-grid {
     grid-template-columns: 1fr;
   }
@@ -2074,12 +2440,12 @@ a.info-icon--address:hover {
     top: 84px;
     left: 0;
     right: 0;
-    background: var(--paper);
+    background: var(--navy);
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
     padding: 0.5rem var(--gutter) 1.5rem;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(154, 219, 212, 0.18);
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
@@ -2095,7 +2461,7 @@ a.info-icon--address:hover {
   .nav-links a {
     padding: 0.85rem 0;
     width: 100%;
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid rgba(154, 219, 212, 0.14);
   }
 
   .nav-toggle {
@@ -2139,19 +2505,6 @@ a.info-icon--address:hover {
 }
 
 @media (max-width: 560px) {
-  .hero {
-    padding-top: 132px;
-  }
-
-  .hero-stats {
-    grid-template-columns: repeat(3, auto);
-    gap: 1.2rem;
-  }
-
-  .stat-num {
-    font-size: 1.3rem;
-  }
-
   .project-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 0.6rem;
@@ -2214,5 +2567,33 @@ a.info-icon--address:hover {
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Project tiles: tilt toward the pointer (fine pointers only, set by JS)
+   ========================================================================== */
+
+.project-grid.can-tilt {
+  perspective: 1100px;
+}
+
+.project-grid.can-tilt .project-item.is-tilting {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+  transition: transform 0.12s ease-out, box-shadow 0.35s ease;
+  box-shadow: 0 26px 40px -22px rgba(14, 30, 54, 0.55);
+}
+
+@media (max-width: 640px) {
+  .ongoing-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .ongoing-list li {
+    padding: 1rem;
+  }
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
   }
 }

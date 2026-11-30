@@ -6,13 +6,17 @@
   <title>SK Interior LLP — Turnkey Project, Mumbai</title>
   <meta name="description" content="SK Interior LLP is a Mumbai-based interior design and turnkey project studio led by Umesh Vishwakarma — 22+ years, 350+ projects, residential, commercial, and hospitality interiors from concept to completion.">
 
+  <!-- sk-web-dev is the testing copy: keep it out of search results.
+       Do NOT copy this tag to the production repo (skinteriorllp/site). -->
+  <meta name="robots" content="noindex, nofollow">
+
   <link rel="icon" type="image/png" href="assets/images/logo-96x81.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/main.css?v=8">
+  <link rel="stylesheet" href="assets/css/main.css?v=10">
 </head>
 <body>
 
@@ -46,40 +50,81 @@
   <main id="top">
 
     <!-- ============ Hero ============ -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Interior Turnkey Solutions &middot; Mumbai</span>
-          <h1>Every space tells a story.<br><em>We help you write yours.</em></h1>
-          <p>From concept to completion, our team of skilled designers and craftsmen work with heart, precision, and creativity to bring your vision to life — homes, offices, and commercial spaces that reflect your personality, purpose, and lifestyle.</p>
+          <p class="hero-kicker">Interior turnkey projects in Mumbai, since 2006</p>
+          <h1>We draw it, build it and hand you the keys.</h1>
+          <p class="hero-lede">One team takes your home, office or clinic from the first floor plan to the final handover &mdash; design, civil work, carpentry, lighting and finishing, without you chasing five contractors.</p>
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View our projects</a>
-            <a href="#contact" class="btn btn-ghost">Start a conversation</a>
+            <a href="#projects" class="btn btn-primary">See our projects</a>
+            <a href="#contact" class="btn btn-ghost btn-on-dark">Plan a site visit</a>
           </div>
-          <div class="hero-stats">
+          <dl class="hero-stats">
             <div>
-              <div class="stat-num" data-count="22">22+</div>
-              <div class="stat-label">Years of practice</div>
+              <dt class="stat-label">Years of practice</dt>
+              <dd class="stat-num" data-count="22">22+</dd>
             </div>
             <div>
-              <div class="stat-num" data-count="350">350+</div>
-              <div class="stat-label">Projects delivered</div>
+              <dt class="stat-label">Projects delivered</dt>
+              <dd class="stat-num" data-count="350">350+</dd>
             </div>
             <div>
-              <div class="stat-num" data-count="150">150+</div>
-              <div class="stat-label">Craftsmen &amp; designers</div>
+              <dt class="stat-label">Craftsmen &amp; designers</dt>
+              <dd class="stat-num" data-count="150">150+</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div class="hero-media">
-          <div class="spec-frame">
-            <div class="spec-frame__media">
-              <img src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="Living room interior with warm cove lighting, marble flooring and a curved sofa, designed by SK Interior LLP" width="1200" height="900" loading="eager">
+        <figure class="hero-room" id="hero-room">
+          <div class="room-stage">
+            <div class="room is-plan" id="room">
+              <div class="room-floor">
+                <svg class="room-plan" viewBox="0 0 400 400" aria-hidden="true">
+                  <g class="plan-walls">
+                    <path d="M4 4 H396 V396"/>
+                  </g>
+                  <g class="plan-furniture">
+                    <rect x="62" y="168" width="196" height="150" rx="3" class="plan-rug"/>
+                    <path d="M70 330 h160 v-34 h-128 v-104 h-32 z"/>
+                    <circle cx="170" cy="250" r="26"/>
+                    <rect x="268" y="52" width="92" height="58" rx="4"/>
+                    <rect x="274" y="34" width="20" height="12" rx="2"/>
+                    <rect x="304" y="34" width="20" height="12" rx="2"/>
+                    <rect x="334" y="34" width="20" height="12" rx="2"/>
+                    <rect x="274" y="116" width="20" height="12" rx="2"/>
+                    <rect x="304" y="116" width="20" height="12" rx="2"/>
+                    <rect x="334" y="116" width="20" height="12" rx="2"/>
+                    <rect x="300" y="190" width="80" height="16" rx="2"/>
+                    <path d="M396 300 a70 70 0 0 0 -70 70" class="plan-door"/>
+                  </g>
+                  <g class="plan-dims">
+                    <path d="M24 384 H376 M24 378 v12 M376 378 v12"/>
+                    <path d="M16 24 V376 M10 24 h12 M10 376 h12"/>
+                  </g>
+                  <text x="200" y="378" text-anchor="middle">22&prime; 6&Prime;</text>
+                  <text x="314" y="88" text-anchor="middle">Dining</text>
+                  <text x="214" y="196" text-anchor="middle">Living</text>
+                </svg>
+              </div>
+              <div class="blk blk--sofa" style="--x:17.5%;--y:74%;--bw:40%;--bd:8.5%;--bh:.075"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
+              <div class="blk blk--sofa" style="--x:17.5%;--y:48%;--bw:8%;--bd:26%;--bh:.075"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
+              <div class="blk blk--oak blk--round" style="--x:36%;--y:56%;--bw:13%;--bd:13%;--bh:.045"><i class="blk-top"></i></div>
+              <div class="blk blk--oak" style="--x:67%;--y:13%;--bw:23%;--bd:14.5%;--bh:.07"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
+              <div class="blk blk--stone" style="--x:75%;--y:47.5%;--bw:20%;--bd:4%;--bh:.09"><i class="blk-top"></i><i class="blk-front"></i><i class="blk-left"></i></div>
+              <div class="room-wall room-wall--back">
+                <img src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="" width="1200" height="900" loading="eager" decoding="async">
+              </div>
+              <div class="room-wall room-wall--side">
+                <img src="assets/images/projects/sheth-montana-2050-1.jpg" alt="" loading="eager" decoding="async">
+              </div>
             </div>
-            <span class="spec-tag">MUMBAI &middot; RESIDENTIAL</span>
           </div>
-        </div>
+          <figcaption class="room-caption">
+            <span class="room-caption__text" id="room-caption-text">A Newa Bhakti Park living room, from floor plan to finished space.</span>
+            <button type="button" class="room-toggle" id="room-toggle" aria-pressed="false">Show the floor plan</button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -102,200 +147,6 @@
         <span>Execution with Perfection</span>
       </div>
     </div>
-
-    <!-- ============ About ============ -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-media reveal">
-            <div class="spec-frame">
-              <div class="spec-frame__media">
-                <img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="Rendered dining and living space concept by S K Interior Design Studio" width="960" height="540" loading="lazy">
-              </div>
-              <span class="spec-tag">EST. 2006</span>
-            </div>
-          </div>
-
-          <div class="about-body reveal">
-            <span class="eyebrow">About SK Interior LLP</span>
-            <h2>From passion<br>to perfection.</h2>
-            <p>Established in 2006 by our founder, Umesh Vishwakarma, SK Interior LLP has grown into a leading name in turnkey project solutions. With two decades of expertise, we specialize in bridging the gap between visionary design and seamless execution.</p>
-            <p>We pride ourselves on being a comprehensive partner for our clients. From initial conceptualization to final handover, we manage every facet of a project, ensuring quality, precision, and timely delivery — 350+ successfully completed projects and counting.</p>
-            <p>Whether it's a boutique clinic or a sprawling residential complex, we remain committed to transforming spaces through expert craftsmanship and reliable turnkey management.</p>
-
-            <div class="founder-line">
-              <span class="founder-mark"><img src="assets/images/team/umesh-vishwakarma.jpg" alt="Umesh Vishwakarma" width="46" height="46" loading="lazy" decoding="async"></span>
-              <div>
-                <strong>Umesh Vishwakarma</strong>
-                <span>Founder &amp; Director, SK Interior LLP</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <ul class="sector-list reveal">
-          <li>
-            <span class="mono">01</span>
-            <div><strong>Residential</strong><span>Personalized, high-end living spaces that blend comfort with modern aesthetics.</span></div>
-          </li>
-          <li>
-            <span class="mono">02</span>
-            <div><strong>Commercial</strong><span>Efficient, professional environments that foster productivity and brand identity.</span></div>
-          </li>
-          <li>
-            <span class="mono">03</span>
-            <div><strong>Hospitality</strong><span>Immersive, functional spaces for the service industry that prioritize guest experience.</span></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ Mission & Vision ============ -->
-    <section class="mission" id="mission">
-      <div class="container mission-grid">
-        <div class="reveal">
-          <span class="eyebrow">What drives us</span>
-          <h2>Our mission<br>and vision.</h2>
-          <p>Two decades of turnkey execution, guided by the same founding principles.</p>
-        </div>
-        <div class="mission-cards reveal">
-          <div class="mission-card">
-            <h3>Mission</h3>
-            <p>To deliver exceptional turnkey solutions that transform architectural visions into tangible realities — a seamless, stress-free journey from concept to completion, and the gold standard in craftsmanship across residential, commercial, and hospitality sectors.</p>
-          </div>
-          <div class="mission-card">
-            <h3>Vision</h3>
-            <p>To manage every project phase from initial concept to final handover, delivering precision-engineered designs with high-quality execution within stipulated timelines — integrating modern aesthetics with functional excellence to exceed client expectations.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Goals ============ -->
-    <section id="goals">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Looking ahead</span>
-            <h2>Our goals</h2>
-          </div>
-          <p>What we're building toward, beyond the next handover.</p>
-        </div>
-
-        <div class="goals-grid reveal">
-          <div class="goal-card">
-            <span class="goal-num mono">Goal 01</span>
-            <h3>Craft personalized, timeless designs</h3>
-            <p>To consistently deliver interior spaces that reflect our clients' unique stories, lifestyles, and values — combining aesthetics with lasting functionality.</p>
-          </div>
-          <div class="goal-card">
-            <span class="goal-num mono">Goal 02</span>
-            <h3>Foster a culture of creative excellence</h3>
-            <p>To continuously nurture innovation and craftsmanship across our team of designers, project managers, and artisans — encouraging growth, collaboration, and pride in every project.</p>
-          </div>
-          <div class="goal-card">
-            <span class="goal-num mono">Goal 03</span>
-            <h3>Grow with purpose</h3>
-            <p>To grow our presence across new cities and design segments, while staying true to our core values of quality, transparency, and heartfelt service.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Services ============ -->
-    <section id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">What we do</span>
-            <h2>Our services</h2>
-          </div>
-          <p>Seven disciplines, one team — everything you need to take a space from a blank floor plan to a finished room.</p>
-        </div>
-
-        <div class="services-track-wrap reveal">
-          <div class="services-track">
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/img-20250621-wa0103-815x611.webp" alt="Residential living room interior" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">01</span>
-              <h3>Residential Interior Design</h3>
-              <p>Beautiful, functional home interiors tailored to your lifestyle and personality.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/whatsapp-image-2025-08-15-at-4.30.57-pm-4000x3000.webp" alt="Commercial lobby interior" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">02</span>
-              <h3>Commercial Interior Design</h3>
-              <p>Professional, impactful designs that elevate productivity and brand identity.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/20250619-131458-815x611.webp" alt="Turnkey interior project, fully finished room" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">03</span>
-              <h3>Turnkey Projects</h3>
-              <p>From concept to completion — we handle everything, so you don't have to.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/space20planning-883x496.webp" alt="Open-plan living and dining space layout" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">04</span>
-              <h3>Space Planning</h3>
-              <p>Optimizing every inch for comfort, flow, and smart functionality.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/flux-dev-a-stylized-illustration-of-a-creative-workspace-showc-1-883x883.webp" alt="Conceptual illustration of a creative interior workspace" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">05</span>
-              <h3>Conceptual Drawings &amp; Virtual Tours</h3>
-              <p>Visualize your space with realistic designs before execution begins.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/albedobase-xl-material-selection-for-interior-design-curated-h-3-1024x1024.webp" alt="Curated interior design material palette" loading="lazy">
-              </div>
-              <div class="service-body">
-                <span class="service-index">06</span>
-              <h3>Material Selection</h3>
-              <p>Curated, high-quality materials that suit your vision and budget.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/projects/duplex-airoli-3800-3.jpg" alt="Finished bedroom interior, completed execution">
-              </div>
-              <div class="service-body">
-                <span class="service-index">07</span>
-              <h3>Execution with Perfection</h3>
-              <p>On-site delivery held to the same standard as the drawing — down to the last detail.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-      </div>
-    </section>
 
     <!-- ============ Projects ============ -->
     <section class="projects" id="projects">
@@ -659,6 +510,94 @@
       </div>
     </section>
 
+    <!-- ============ Services ============ -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">What we do</span>
+            <h2>Our services</h2>
+          </div>
+          <p>Seven disciplines, one team — everything you need to take a space from a blank floor plan to a finished room.</p>
+        </div>
+
+        <div class="services-track-wrap reveal">
+          <div class="services-track">
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/img-20250621-wa0103-815x611.webp" alt="Residential living room interior" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Residential Interior Design</h3>
+              <p>Beautiful, functional home interiors tailored to your lifestyle and personality.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/whatsapp-image-2025-08-15-at-4.30.57-pm-4000x3000.webp" alt="Commercial lobby interior" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Commercial Interior Design</h3>
+              <p>Professional, impactful designs that elevate productivity and brand identity.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/20250619-131458-815x611.webp" alt="Turnkey interior project, fully finished room" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Turnkey Projects</h3>
+              <p>From concept to completion — we handle everything, so you don't have to.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/space20planning-883x496.webp" alt="Open-plan living and dining space layout" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Space Planning</h3>
+              <p>Optimizing every inch for comfort, flow, and smart functionality.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/flux-dev-a-stylized-illustration-of-a-creative-workspace-showc-1-883x883.webp" alt="Conceptual illustration of a creative interior workspace" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Conceptual Drawings &amp; Virtual Tours</h3>
+              <p>Visualize your space with realistic designs before execution begins.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/albedobase-xl-material-selection-for-interior-design-curated-h-3-1024x1024.webp" alt="Curated interior design material palette" loading="lazy">
+              </div>
+              <div class="service-body">
+              <h3>Material Selection</h3>
+              <p>Curated, high-quality materials that suit your vision and budget.</p>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-media">
+                <img src="assets/images/projects/duplex-airoli-3800-3.jpg" alt="Finished bedroom interior, completed execution">
+              </div>
+              <div class="service-body">
+              <h3>Execution with Perfection</h3>
+              <p>On-site delivery held to the same standard as the drawing — down to the last detail.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ============ Clients ============ -->
     <section class="clients" id="clients">
       <div class="container">
@@ -733,6 +672,99 @@
       </div>
     </section>
 
+    <!-- ============ About ============ -->
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="spec-frame">
+              <div class="spec-frame__media">
+                <img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="Rendered dining and living space concept by S K Interior Design Studio" width="960" height="540" loading="lazy">
+              </div>
+              <span class="spec-tag">Est. 2006</span>
+            </div>
+          </div>
+
+          <div class="about-body reveal">
+            <span class="eyebrow">About SK Interior LLP</span>
+            <h2>From passion<br>to perfection.</h2>
+            <p>Established in 2006 by our founder, Umesh Vishwakarma, SK Interior LLP has grown into a leading name in turnkey project solutions. With two decades of expertise, we specialize in bridging the gap between visionary design and seamless execution.</p>
+            <p>We pride ourselves on being a comprehensive partner for our clients. From initial conceptualization to final handover, we manage every facet of a project, ensuring quality, precision, and timely delivery — 350+ successfully completed projects and counting.</p>
+            <p>Whether it's a boutique clinic or a sprawling residential complex, we remain committed to transforming spaces through expert craftsmanship and reliable turnkey management.</p>
+
+            <div class="founder-line">
+              <span class="founder-mark"><img src="assets/images/team/umesh-vishwakarma.jpg" alt="Umesh Vishwakarma" width="46" height="46" loading="lazy" decoding="async"></span>
+              <div>
+                <strong>Umesh Vishwakarma</strong>
+                <span>Founder &amp; Director, SK Interior LLP</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="sector-list reveal">
+          <li>
+            <div><strong>Residential</strong><span>Personalized, high-end living spaces that blend comfort with modern aesthetics.</span></div>
+          </li>
+          <li>
+            <div><strong>Commercial</strong><span>Efficient, professional environments that foster productivity and brand identity.</span></div>
+          </li>
+          <li>
+            <div><strong>Hospitality</strong><span>Immersive, functional spaces for the service industry that prioritize guest experience.</span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ Mission & Vision ============ -->
+    <section class="mission" id="mission">
+      <div class="container mission-grid">
+        <div class="reveal">
+          <span class="eyebrow">What drives us</span>
+          <h2>Our mission<br>and vision.</h2>
+          <p>Two decades of turnkey execution, guided by the same founding principles.</p>
+        </div>
+        <div class="mission-cards reveal">
+          <div class="mission-card">
+            <h3>Mission</h3>
+            <p>To deliver exceptional turnkey solutions that transform architectural visions into tangible realities — a seamless, stress-free journey from concept to completion, and the gold standard in craftsmanship across residential, commercial, and hospitality sectors.</p>
+          </div>
+          <div class="mission-card">
+            <h3>Vision</h3>
+            <p>To manage every project phase from initial concept to final handover, delivering precision-engineered designs with high-quality execution within stipulated timelines — integrating modern aesthetics with functional excellence to exceed client expectations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Goals ============ -->
+    <section id="goals">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Looking ahead</span>
+            <h2>Our goals</h2>
+          </div>
+          <p>What we're building toward, beyond the next handover.</p>
+        </div>
+
+        <div class="goals-grid reveal">
+          <div class="goal-card">
+            <h3>Craft personalized, timeless designs</h3>
+            <p>To consistently deliver interior spaces that reflect our clients' unique stories, lifestyles, and values — combining aesthetics with lasting functionality.</p>
+          </div>
+          <div class="goal-card">
+            <h3>Foster a culture of creative excellence</h3>
+            <p>To continuously nurture innovation and craftsmanship across our team of designers, project managers, and artisans — encouraging growth, collaboration, and pride in every project.</p>
+          </div>
+          <div class="goal-card">
+            <h3>Grow with purpose</h3>
+            <p>To grow our presence across new cities and design segments, while staying true to our core values of quality, transparency, and heartfelt service.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ Project lightbox ============ -->
     <div class="lightbox" id="lightbox" aria-hidden="true">
       <div class="lightbox-figure">
@@ -763,32 +795,26 @@
 
         <div class="why-grid reveal">
           <div class="why-card">
-            <span class="why-num mono">01</span>
             <h3>22+ years of experience</h3>
             <p>Founded in 2006 by self-taught designer Umesh Vishwakarma, our journey is built on deep expertise, innovation, and a personal touch.</p>
           </div>
           <div class="why-card">
-            <span class="why-num mono">02</span>
             <h3>350+ projects delivered</h3>
             <p>From cozy homes to luxury spaces and commercial interiors, we've crafted environments that reflect personality and purpose.</p>
           </div>
           <div class="why-card">
-            <span class="why-num mono">03</span>
             <h3>End-to-end execution</h3>
             <p>We handle everything — from concept and material selection to execution — so you enjoy a seamless, worry-free experience.</p>
           </div>
           <div class="why-card">
-            <span class="why-num mono">04</span>
             <h3>Dedicated team of 150+ experts</h3>
             <p>Our skilled craftsmen, designers, and project managers work together to bring creativity and precision to every corner.</p>
           </div>
           <div class="why-card">
-            <span class="why-num mono">05</span>
             <h3>Custom designs with heart</h3>
             <p>We don't believe in one-size-fits-all. Every design is personal, functional, and tailored to your lifestyle and story.</p>
           </div>
           <div class="why-card">
-            <span class="why-num mono">06</span>
             <h3>On-time, on-budget delivery</h3>
             <p>We respect your time and investment — delivering stunning results without surprises.</p>
           </div>
@@ -1062,6 +1088,6 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=7"></script>
+  <script src="assets/js/main.js?v=10"></script>
 </body>
 </html>
