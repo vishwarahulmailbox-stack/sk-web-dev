@@ -66,7 +66,7 @@
   var projectGrid = document.getElementById("project-grid");
   var moreWrap = document.querySelector(".projects-more");
   var moreBtn = document.getElementById("projects-more");
-  var INITIAL_COUNT = 14; // fills whole rows in the 4-column magazine grid
+  var INITIAL_COUNT = 4; // one ribbon row until "Show all" is pressed
   var currentFilter = "all";
 
   projectItems.forEach(function (item, i) {
