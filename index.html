@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/main.css?v=14">
+  <link rel="stylesheet" href="assets/css/main.css?v=18">
 </head>
 <body>
 
@@ -29,17 +29,16 @@
       </a>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#projects">Projects</a>
+        <a href="#about">Who we are</a>
         <a href="#services">Services</a>
-        <a href="#clients">Clients</a>
-        <a href="#about">About us</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">How we work</a>
         <a href="#why">Why us</a>
-        <a href="#team">Team</a>
-        <a href="#contact">Visit us</a>
+        <a href="#clients">Clients</a>
       </nav>
 
       <div class="nav-cta">
-        <a href="#contact" class="btn btn-ghost">Contact now</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Book a consultation</a>
         <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
           <span></span><span></span><span></span>
         </button>
@@ -49,159 +48,347 @@
 
   <main id="top">
 
-    <!-- ============ Hero: 3D walkthrough ============ -->
-    <section class="walk" id="walk">
-      <div class="walk-sticky">
-        <img class="walk-poster" src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="" width="1600" height="1200" fetchpriority="high">
-        <canvas id="walk-canvas" class="walk-canvas" aria-hidden="true"></canvas>
-        <div class="walk-shade" aria-hidden="true"></div>
+    <!-- ============ Hero ============ -->
+    <section class="hx" id="hero" aria-label="Introduction">
+      <div class="hx-media" aria-hidden="true">
+        <img class="hx-slide is-active" src="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp" alt="" fetchpriority="high">
+        <img class="hx-slide" src="assets/images/projects/sbi-office-125000-1.jpg" alt="" loading="lazy">
+        <img class="hx-slide" src="assets/images/projects/duplex-airoli-3800-1.jpg" alt="" loading="lazy">
+      </div>
+      <div class="container hx-inner">
+        <p class="hx-kicker">Turnkey interiors in Mumbai since 2006</p>
+        <h1>Spaces designed, built and handed over by one team.</h1>
+        <p class="hx-lede">Homes, offices, clinics and clubhouses &mdash; we plan the layout, run the site and deliver on the date we promise.</p>
+        <div class="hx-actions">
+          <a href="#contact" class="btn btn-primary">Book a consultation</a>
+          <a href="#projects" class="btn btn-light">View our projects</a>
+        </div>
+      </div>
+      <div class="container hx-foot">
+        <ul class="hx-slide-names" aria-hidden="true">
+          <li class="is-active">Living room, Newa Bhakti Park</li>
+          <li>SBI Office, Newa BKC</li>
+          <li>Duplex flat, Airoli</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="container walk-ui">
-          <div class="walk-step walk-step--intro is-active">
-            <p class="walk-kicker">Interior turnkey projects in Mumbai, since 2006</p>
-            <h1>Walk through the spaces we&rsquo;ve built.</h1>
-            <p class="walk-lede">Scroll to step inside six of our recent projects &mdash; homes, a clubhouse, a lobby and a 1,25,000 sq ft office &mdash; each designed and delivered end to end by one team.</p>
-            <p class="walk-cue"><span aria-hidden="true"></span>Scroll to walk in</p>
+    <!-- ============ Who we are ============ -->
+    <section class="wwa" id="about">
+      <div class="container wwa-grid">
+        <div class="wwa-copy reveal">
+          <span class="eyebrow">Who we are</span>
+          <h2>Twenty years of turning drawings into finished spaces.</h2>
+          <p>Founded in 2006 by Umesh Vishwakarma, SK Interior LLP is a turnkey interior firm from Mulund, Mumbai. One team handles the design, civil work, carpentry, electricals, lighting and finishing &mdash; so you deal with one partner from the first site visit to the day you get the keys.</p>
+          <p>350+ projects later, we work across homes, offices, banks, clinics and hospitality spaces, from a 450 sq ft clinic to a 1,25,000 sq ft office floor.</p>
+          <a href="#contact" class="link-arrow">Request a consultation</a>
+          <div class="wwa-founder">
+            <img src="assets/images/team/umesh-vishwakarma.jpg" alt="Umesh Vishwakarma" width="56" height="56" loading="lazy">
+            <div>
+              <strong>Umesh Vishwakarma</strong>
+              <span>Founder &amp; Director</span>
+            </div>
           </div>
-          <article class="walk-step" data-photo="assets/images/projects/newa-bhakti-1450-1.jpg">
-            <p class="walk-type">Residence</p>
-            <h2>804, Newa Bhakti Park</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Airoli</dd></div>
-              <div><dt>Area</dt><dd>1,450 sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹70 Lakhs</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="newa-bhakti">See all photos</a>
-          </article>
-          <article class="walk-step" data-photo="assets/images/projects/duplex-airoli-3800-1.jpg">
-            <p class="walk-type">Residence</p>
-            <h2>Duplex Flat</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Airoli</dd></div>
-              <div><dt>Area</dt><dd>3,800 sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹2.5 Cr</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="duplex-airoli">See all photos</a>
-          </article>
-          <article class="walk-step" data-photo="assets/images/projects/sheth-montana-2050-1.jpg">
-            <p class="walk-type">Residence</p>
-            <h2>Sheth Montana</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Mulund</dd></div>
-              <div><dt>Area</dt><dd>2,050 sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹1.5 Cr</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="sheth-montana">See all photos</a>
-          </article>
-          <article class="walk-step" data-photo="assets/images/projects/clubhouse-newa-8000-1.jpg">
-            <p class="walk-type">Hospitality</p>
-            <h2>Clubhouse</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Newa Bhakti Park</dd></div>
-              <div><dt>Area</dt><dd>8,000+ sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹3 Cr</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="clubhouse">See all photos</a>
-          </article>
-          <article class="walk-step" data-photo="assets/images/projects/lobby-newa-2500-1.jpg">
-            <p class="walk-type">Commercial</p>
-            <h2>B Wing Lobby</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Newa Bhakti Park</dd></div>
-              <div><dt>Area</dt><dd>2,500 sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹1.2 Cr</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="lobby">See all photos</a>
-          </article>
-          <article class="walk-step" data-photo="assets/images/projects/sbi-office-125000-1.jpg">
-            <p class="walk-type">Corporate office</p>
-            <h2>SBI Office</h2>
-            <dl class="walk-facts">
-              <div><dt>Location</dt><dd>Newa BKC</dd></div>
-              <div><dt>Area</dt><dd>1,25,000 sq ft</dd></div>
-              <div><dt>Project value</dt><dd>₹12.75 Cr</dd></div>
-            </dl>
-            <a class="walk-more" href="#projects" data-open-category="sbi-office">See all photos</a>
-          </article>
-          <article class="walk-step walk-step--end" data-side="end" data-photo="assets/images/whatsapp20image202025-08-1520at203.26.3920pm202-2542x1906.webp">
-            <p class="walk-type">Next project</p>
-            <h2>Your space could be the next one on this wall.</h2>
-            <p class="walk-end-lede">Tell us about your home, office or clinic. We&rsquo;ll visit, measure, design and build &mdash; and hand you the keys.</p>
-            <div class="walk-end-actions">
-              <a href="#contact" class="btn btn-primary">Plan a site visit</a>
-              <a href="#projects" class="btn btn-ghost">See all projects</a>
-            </div>
-          </article>
         </div>
-
-        <nav class="walk-rail" aria-label="Jump to a project in the walkthrough">
-          <ol>
-          <li><a href="#projects"><span class="walk-rail-label">804, Newa Bhakti Park</span></a></li>
-          <li><a href="#projects"><span class="walk-rail-label">Duplex Flat</span></a></li>
-          <li><a href="#projects"><span class="walk-rail-label">Sheth Montana</span></a></li>
-          <li><a href="#projects"><span class="walk-rail-label">Clubhouse</span></a></li>
-          <li><a href="#projects"><span class="walk-rail-label">B Wing Lobby</span></a></li>
-          <li><a href="#projects"><span class="walk-rail-label">SBI Office</span></a></li>
-          <li><a href="#contact"><span class="walk-rail-label">Your space</span></a></li>
-          </ol>
-        </nav>
-        <div class="walk-progress" aria-hidden="true"><span></span></div>
-      </div>
-    </section>
-
-    <!-- ============ Intro + numbers ============ -->
-    <section class="intro-band">
-      <div class="container intro-grid">
-        <h2 class="intro-title">We draw it, build it and hand you the keys.</h2>
-        <div>
-          <p class="intro-copy">One team takes your home, office or clinic from the first floor plan to the final handover &mdash; design, civil work, carpentry, lighting and finishing, without you chasing five contractors.</p>
-          <dl class="hero-stats">
+        <div class="wwa-media reveal">
+          <img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="Design render of a dining and living space by SK Interior" width="960" height="540" loading="lazy">
+          <div class="wwa-mv">
             <div>
-              <dt class="stat-label">Years of practice</dt>
-              <dd class="stat-num" data-count="22">22+</dd>
+              <h3>Our mission</h3>
+              <p>A stress-free journey from concept to completion, with craftsmanship that sets the standard.</p>
             </div>
             <div>
-              <dt class="stat-label">Projects delivered</dt>
-              <dd class="stat-num" data-count="350">350+</dd>
+              <h3>Our vision</h3>
+              <p>Every phase managed in-house, delivered with precision and within the agreed timeline.</p>
             </div>
-            <div>
-              <dt class="stat-label">Craftsmen &amp; designers</dt>
-              <dd class="stat-num" data-count="150">150+</dd>
-            </div>
-          </dl>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ Marquee strip ============ -->
-    <div class="strip" aria-hidden="true">
-      <div class="strip-track">
-        <span>Residential Interior Design</span>
-        <span>Commercial Interior Design</span>
-        <span>Turnkey Projects</span>
-        <span>Space Planning</span>
-        <span>Conceptual Drawings &amp; Virtual Tours</span>
-        <span>Material Selection</span>
-        <span>Execution with Perfection</span>
-        <span>Residential Interior Design</span>
-        <span>Commercial Interior Design</span>
-        <span>Turnkey Projects</span>
-        <span>Space Planning</span>
-        <span>Conceptual Drawings &amp; Virtual Tours</span>
-        <span>Material Selection</span>
-        <span>Execution with Perfection</span>
+    <!-- ============ Services ============ -->
+    <section class="svc" id="services">
+      <div class="container">
+        <div class="svc-head reveal">
+          <span class="eyebrow">Our services</span>
+          <h2>Pick the part you need, or hand us the whole project.</h2>
+        </div>
+        <div class="svc-grid reveal">
+          <article class="svc-card">
+            <div class="svc-img"><img src="assets/images/flux-dev-a-stylized-illustration-of-a-creative-workspace-showc-1-883x883.webp" alt="Designers working on interior concepts" loading="lazy"></div>
+            <div class="svc-body">
+              <h3>Design</h3>
+              <p>Space planning, concept drawings, 3D views and material boards &mdash; a complete design package you can approve before a single wall is touched.</p>
+              <ul>
+                <li>Layouts and space planning</li>
+                <li>3D renders and virtual tours</li>
+                <li>Material and finish selection</li>
+              </ul>
+            </div>
+          </article>
+          <article class="svc-card">
+            <div class="svc-img"><img src="assets/images/projects/sbi-office-125000-2.jpg" alt="Office interior built by SK Interior" loading="lazy"></div>
+            <div class="svc-body">
+              <h3>Build</h3>
+              <p>Already have drawings from your architect? Our site team executes them &mdash; civil, carpentry, false ceiling, electrical, painting and finishing.</p>
+              <ul>
+                <li>Civil and carpentry work</li>
+                <li>Ceilings, lighting and electricals</li>
+                <li>Site supervision and quality checks</li>
+              </ul>
+            </div>
+          </article>
+          <article class="svc-card svc-card--feature">
+            <div class="svc-img"><img src="assets/images/projects/newa-bhakti-1450-2.jpg" alt="Finished living and dining space by SK Interior" loading="lazy"></div>
+            <div class="svc-body">
+              <h3>Design &amp; Build</h3>
+              <p>Our turnkey service. One contract, one team and one timeline &mdash; we design it, build it and hand you a ready-to-use space.</p>
+              <ul>
+                <li>Single point of contact</li>
+                <li>Fixed scope, budget and schedule</li>
+                <li>Handover with snag-free finishing</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <ul class="svc-sectors reveal" aria-label="Sectors we work in">
+          <li>Residential</li>
+          <li>Commercial offices</li>
+          <li>Banking</li>
+          <li>Healthcare</li>
+          <li>Hospitality &amp; clubhouses</li>
+          <li>Lobbies &amp; common areas</li>
+        </ul>
       </div>
-    </div>
+    </section>
 
-    <!-- ============ Projects ============ -->
-    <section class="projects" id="projects">
+    <!-- ============ Flagship projects ============ -->
+    <section class="fp" id="projects">
+      <div class="container">
+        <div class="fp-head reveal">
+          <div>
+            <span class="eyebrow">Our flagship projects</span>
+            <h2>Work you can walk into.</h2>
+          </div>
+          <div class="fp-tabs" role="tablist" aria-label="Filter projects by sector">
+            <button type="button" role="tab" class="fp-tab is-active" aria-selected="true" data-sector="all">All</button>
+            <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="residence">Residences</button>
+            <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="workspace">Workspaces</button>
+            <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="hospitality">Hospitality</button>
+            <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="healthcare">Healthcare</button>
+          </div>
+        </div>
+
+        <div class="fp-grid reveal">
+          <article class="fp-card fp-card--wide" data-sector="workspace">
+            <div class="fp-img"><img src="assets/images/projects/sbi-office-125000-1.jpg" alt="SBI Office, Newa BKC" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>SBI Office, Newa BKC</h3>
+              <p>A full office floor for State Bank of India &mdash; workstations, cabins, meeting rooms and reception.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>1,25,000 sq ft</dd></div><div><dt>Value</dt><dd>₹12.75 Cr</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="sbi-office">View project</button>
+            </div>
+          </article>
+          <article class="fp-card" data-sector="hospitality">
+            <div class="fp-img"><img src="assets/images/projects/clubhouse-newa-8000-1.jpg" alt="Clubhouse, Newa Bhakti Park" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>Clubhouse, Newa Bhakti Park</h3>
+              <p>Residents&rsquo; clubhouse with a multipurpose hall and lounge.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>8,000+ sq ft</dd></div><div><dt>Value</dt><dd>₹3 Cr</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="clubhouse">View project</button>
+            </div>
+          </article>
+          <article class="fp-card" data-sector="residence">
+            <div class="fp-img"><img src="assets/images/projects/duplex-airoli-3800-1.jpg" alt="Duplex flat, Airoli" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>Duplex Flat, Airoli</h3>
+              <p>A two-level family home with custom wardrobes and feature walls.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>3,800 sq ft</dd></div><div><dt>Value</dt><dd>₹2.5 Cr</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="duplex-airoli">View project</button>
+            </div>
+          </article>
+          <article class="fp-card" data-sector="residence">
+            <div class="fp-img"><img src="assets/images/projects/sheth-montana-2050-1.jpg" alt="Sheth Montana, Mulund" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>Sheth Montana, Mulund</h3>
+              <p>A 5 BHK apartment finished end to end, from ceilings to loose furniture.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>2,050 sq ft</dd></div><div><dt>Value</dt><dd>₹1.5 Cr</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="sheth-montana">View project</button>
+            </div>
+          </article>
+          <article class="fp-card" data-sector="workspace">
+            <div class="fp-img"><img src="assets/images/projects/lobby-newa-2500-1.jpg" alt="B Wing lobby, Newa Bhakti Park" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>B Wing Lobby, Newa Bhakti Park</h3>
+              <p>A double-height entrance lobby with a statement chandelier.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>2,500 sq ft</dd></div><div><dt>Value</dt><dd>₹1.2 Cr</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="lobby">View project</button>
+            </div>
+          </article>
+          <article class="fp-card" data-sector="residence">
+            <div class="fp-img"><img src="assets/images/projects/newa-bhakti-1450-1.jpg" alt="804, Newa Bhakti Park, Airoli" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>804, Newa Bhakti Park, Airoli</h3>
+              <p>An open living and dining space with layered ceiling lighting.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>1,450 sq ft</dd></div><div><dt>Value</dt><dd>₹70 Lakhs</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="newa-bhakti">View project</button>
+            </div>
+          </article>
+          <article class="fp-card fp-card--row" data-sector="healthcare">
+            <div class="fp-img"><img src="assets/images/projects/samata-clinic-450-1.jpg" alt="Samata Clinic, Mulund West" loading="lazy"></div>
+            <div class="fp-body">
+              <h3>Samata Clinic, Mulund West</h3>
+              <p>A compact clinic with consultation room, waiting area and storage.</p>
+              <dl class="fp-meta"><div><dt>Area</dt><dd>450 sq ft</dd></div><div><dt>Value</dt><dd>₹45 Lakhs</dd></div></dl>
+              <button type="button" class="link-arrow" data-open-category="samata-clinic">View project</button>
+            </div>
+          </article>
+        </div>
+        <p class="fp-empty" hidden>No projects in this sector yet.</p>
+      </div>
+    </section>
+
+    <!-- ============ The way we work ============ -->
+    <section class="wow" id="process">
+      <div class="container">
+        <div class="wow-head reveal">
+          <span class="eyebrow">The way we work</span>
+          <h2>Four stages, one team, no hand-offs.</h2>
+          <p>Every project moves through the same four stages, run by the same people, so nothing gets lost between a designer and a contractor.</p>
+        </div>
+        <div class="wow-wrap reveal">
+          <div class="wow-tabs" role="tablist" aria-label="Stages of a project" aria-orientation="vertical">
+            <button type="button" role="tab" class="wow-tab is-active" id="wow-t1" aria-controls="wow-p1" aria-selected="true">
+              <span class="wow-step">Step 1</span><span class="wow-name">Consult</span>
+            </button>
+            <button type="button" role="tab" class="wow-tab" id="wow-t2" aria-controls="wow-p2" aria-selected="false" tabindex="-1">
+              <span class="wow-step">Step 2</span><span class="wow-name">Design</span>
+            </button>
+            <button type="button" role="tab" class="wow-tab" id="wow-t3" aria-controls="wow-p3" aria-selected="false" tabindex="-1">
+              <span class="wow-step">Step 3</span><span class="wow-name">Build</span>
+            </button>
+            <button type="button" role="tab" class="wow-tab" id="wow-t4" aria-controls="wow-p4" aria-selected="false" tabindex="-1">
+              <span class="wow-step">Step 4</span><span class="wow-name">Handover &amp; care</span>
+            </button>
+          </div>
+          <div class="wow-panels">
+            <div class="wow-panel is-active" role="tabpanel" id="wow-p1" aria-labelledby="wow-t1">
+              <div class="wow-panel-img"><img src="assets/images/space20planning-883x496.webp" alt="Space planning drawings" loading="lazy"></div>
+              <div class="wow-panel-body">
+                <h3>We listen, visit and measure.</h3>
+                <p>We start at your site: how you&rsquo;ll use the space, your budget and your timeline. You leave the first meeting with a clear scope.</p>
+                <ul>
+                  <li>Free first site visit in Mumbai</li>
+                  <li>Requirement and budget discussion</li>
+                  <li>Detailed site measurement</li>
+                  <li>Written scope and indicative timeline</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get started</a>
+              </div>
+            </div>
+            <div class="wow-panel" role="tabpanel" id="wow-p2" aria-labelledby="wow-t2" hidden>
+              <div class="wow-panel-img"><img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="3D design render" loading="lazy"></div>
+              <div class="wow-panel-body">
+                <h3>You see it before we build it.</h3>
+                <p>Layouts, 3D views and material samples, revised with you until every room is signed off &mdash; along with a firm quotation.</p>
+                <ul>
+                  <li>Space planning and furniture layouts</li>
+                  <li>3D renders and walkthroughs</li>
+                  <li>Material, finish and lighting selection</li>
+                  <li>Itemised quotation and schedule</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get started</a>
+              </div>
+            </div>
+            <div class="wow-panel" role="tabpanel" id="wow-p3" aria-labelledby="wow-t3" hidden>
+              <div class="wow-panel-img"><img src="assets/images/projects/duplex-airoli-3800-4.jpg" alt="Carpentry and finishing on site" loading="lazy"></div>
+              <div class="wow-panel-body">
+                <h3>Our own team on your site.</h3>
+                <p>A project manager runs the site every day with our craftsmen &mdash; civil, carpentry, ceilings, electricals and painting in the right order.</p>
+                <ul>
+                  <li>Dedicated project manager</li>
+                  <li>In-house craftsmen and supervisors</li>
+                  <li>Regular progress updates and photos</li>
+                  <li>Quality checks at every stage</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get started</a>
+              </div>
+            </div>
+            <div class="wow-panel" role="tabpanel" id="wow-p4" aria-labelledby="wow-t4" hidden>
+              <div class="wow-panel-img"><img src="assets/images/projects/sheth-montana-2050-2.jpg" alt="Finished room ready for handover" loading="lazy"></div>
+              <div class="wow-panel-body">
+                <h3>Keys in hand, and we stay reachable.</h3>
+                <p>We walk the space with you, close every snag and clean up before handover. After that, one call reaches the same team.</p>
+                <ul>
+                  <li>Joint inspection and snag list</li>
+                  <li>Deep cleaning before handover</li>
+                  <li>Warranty and care guidance</li>
+                  <li>After-sales support from the same team</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get started</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Why us ============ -->
+    <section class="why2" id="why">
+      <div class="container">
+        <div class="why2-head reveal">
+          <span class="eyebrow">Why SK Interior</span>
+          <h2>What you get when one firm owns the whole job.</h2>
+        </div>
+        <div class="why2-grid reveal">
+          <div class="why2-card">
+            <svg class="why2-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="2"/><path d="M8 18h32M20 18v20"/></svg>
+            <h3>One-window turnkey</h3>
+            <p>Design, materials, labour and handover under a single contract and a single point of contact.</p>
+          </div>
+          <div class="why2-card">
+            <svg class="why2-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="6"/><circle cx="33" cy="19" r="5"/><path d="M6 38c1.5-7 6-10 11-10s9.5 3 11 10M27 30c2-2 4-3 6-3 4 0 7 3 8 9"/></svg>
+            <h3>In-house designers &amp; 150+ craftsmen</h3>
+            <p>Our own team draws it and builds it, so the finished space matches what you approved.</p>
+          </div>
+          <div class="why2-card">
+            <svg class="why2-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="34" rx="2"/><path d="M16 18h16M16 25h16M16 32h9"/><path d="M30 32l3 3 5-6"/></svg>
+            <h3>Managed site, every day</h3>
+            <p>A project manager schedules each trade, checks quality and keeps you updated.</p>
+          </div>
+          <div class="why2-card">
+            <svg class="why2-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="15"/><path d="M24 16v9l6 4M19 5h10"/></svg>
+            <h3>On time, on budget</h3>
+            <p>A fixed scope and schedule agreed up front &mdash; no surprises at handover.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Stats ============ -->
+    <section class="adv" aria-labelledby="adv-title">
+      <div class="container">
+        <h2 class="adv-title" id="adv-title">The SK Interior advantage</h2>
+        <dl class="adv-grid">
+          <div><dt>Years of turnkey work</dt><dd class="stat-num" data-count="22">22+</dd></div>
+          <div><dt>Projects completed</dt><dd class="stat-num" data-count="350">350+</dd></div>
+          <div><dt>Craftsmen &amp; designers</dt><dd class="stat-num" data-count="150">150+</dd></div>
+          <div><dt>Sq ft in our largest single project</dt><dd>1,25,000</dd></div>
+          <div><dt>Sites running right now</dt><dd>7</dd></div>
+          <div><dt>Sectors served</dt><dd>6</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ Project gallery ============ -->
+    <section class="projects" id="gallery">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="eyebrow">Our work</span>
-            <h2>Recent projects</h2>
+            <span class="eyebrow">Project gallery</span>
+            <h2>Every photo, by project</h2>
           </div>
-          <p>Real projects across Mumbai and Navi Mumbai — residential, commercial, and hospitality.</p>
+          <p>Browse all 38 photos from our recent sites. Tap any photo to open it full screen.</p>
         </div>
 
         <div class="filter-row reveal">
@@ -555,318 +742,6 @@
       </div>
     </section>
 
-    <!-- ============ Services ============ -->
-    <section id="services">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">What we do</span>
-            <h2>Our services</h2>
-          </div>
-          <p>Seven disciplines, one team — everything you need to take a space from a blank floor plan to a finished room.</p>
-        </div>
-
-        <div class="services-track-wrap reveal">
-          <div class="services-track">
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/img-20250621-wa0103-815x611.webp" alt="Residential living room interior" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Residential Interior Design</h3>
-              <p>Beautiful, functional home interiors tailored to your lifestyle and personality.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/whatsapp-image-2025-08-15-at-4.30.57-pm-4000x3000.webp" alt="Commercial lobby interior" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Commercial Interior Design</h3>
-              <p>Professional, impactful designs that elevate productivity and brand identity.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/20250619-131458-815x611.webp" alt="Turnkey interior project, fully finished room" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Turnkey Projects</h3>
-              <p>From concept to completion — we handle everything, so you don't have to.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/space20planning-883x496.webp" alt="Open-plan living and dining space layout" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Space Planning</h3>
-              <p>Optimizing every inch for comfort, flow, and smart functionality.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/flux-dev-a-stylized-illustration-of-a-creative-workspace-showc-1-883x883.webp" alt="Conceptual illustration of a creative interior workspace" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Conceptual Drawings &amp; Virtual Tours</h3>
-              <p>Visualize your space with realistic designs before execution begins.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/albedobase-xl-material-selection-for-interior-design-curated-h-3-1024x1024.webp" alt="Curated interior design material palette" loading="lazy">
-              </div>
-              <div class="service-body">
-              <h3>Material Selection</h3>
-              <p>Curated, high-quality materials that suit your vision and budget.</p>
-              </div>
-            </article>
-
-            <article class="service-card">
-              <div class="service-media">
-                <img src="assets/images/projects/duplex-airoli-3800-3.jpg" alt="Finished bedroom interior, completed execution">
-              </div>
-              <div class="service-body">
-              <h3>Execution with Perfection</h3>
-              <p>On-site delivery held to the same standard as the drawing — down to the last detail.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============ Clients ============ -->
-    <section class="clients" id="clients">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Trusted by</span>
-            <h2>Our valued clients</h2>
-          </div>
-          <p>Leading names in banking, real estate and business who have trusted us with their spaces.</p>
-        </div>
-
-        <ul class="clients-panel reveal">
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/sbi.svg" alt="State Bank of India logo" width="186" height="64" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">State Bank of India</strong>
-            <span class="client-sector">Banking</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/mahindra.svg" alt="Mahindra Lifespaces logo" width="264" height="64" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Mahindra Lifespaces</strong>
-            <span class="client-sector">Real estate</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo client-logo--tall">
-              <img src="assets/images/clients/newa.svg" alt="Newa Group logo" width="64" height="64" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Newa Group</strong>
-            <span class="client-sector">Real estate</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/oberoi.svg" alt="Oberoi Realty logo" width="140" height="64" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Oberoi Realty</strong>
-            <span class="client-sector">Real estate</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo client-logo--tall">
-              <img src="assets/images/clients/aaryan.png" alt="Aaryan Enterprises logo" width="258" height="146" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Aaryan Enterprises</strong>
-            <span class="client-sector">Business</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/clancy.png" alt="Clancy Global logo" width="317" height="137" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Clancy Global</strong>
-            <span class="client-sector">Business</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/jasfo.png" alt="Jasfo Design logo" width="291" height="127" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">Jasfo Design</strong>
-            <span class="client-sector">Design</span>
-          </li>
-          <li class="client-cell">
-            <div class="client-logo">
-              <img src="assets/images/clients/kund.png" alt="KUND per square unit logo" width="129" height="54" loading="lazy" decoding="async">
-            </div>
-            <strong class="client-name">KUND</strong>
-            <span class="client-sector">Per square unit</span>
-          </li>
-        </ul>
-
-        <p class="clients-note reveal">Proud to have partnered with them on projects across residential, commercial and hospitality.</p>
-      </div>
-    </section>
-
-    <!-- ============ About ============ -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-media reveal">
-            <div class="spec-frame">
-              <div class="spec-frame__media">
-                <img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="Rendered dining and living space concept by S K Interior Design Studio" width="960" height="540" loading="lazy">
-              </div>
-              <span class="spec-tag">Est. 2006</span>
-            </div>
-          </div>
-
-          <div class="about-body reveal">
-            <span class="eyebrow">About SK Interior LLP</span>
-            <h2>From passion<br>to perfection.</h2>
-            <p>Established in 2006 by our founder, Umesh Vishwakarma, SK Interior LLP has grown into a leading name in turnkey project solutions. With two decades of expertise, we specialize in bridging the gap between visionary design and seamless execution.</p>
-            <p>We pride ourselves on being a comprehensive partner for our clients. From initial conceptualization to final handover, we manage every facet of a project, ensuring quality, precision, and timely delivery — 350+ successfully completed projects and counting.</p>
-            <p>Whether it's a boutique clinic or a sprawling residential complex, we remain committed to transforming spaces through expert craftsmanship and reliable turnkey management.</p>
-
-            <div class="founder-line">
-              <span class="founder-mark"><img src="assets/images/team/umesh-vishwakarma.jpg" alt="Umesh Vishwakarma" width="46" height="46" loading="lazy" decoding="async"></span>
-              <div>
-                <strong>Umesh Vishwakarma</strong>
-                <span>Founder &amp; Director, SK Interior LLP</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <ul class="sector-list reveal">
-          <li>
-            <div><strong>Residential</strong><span>Personalized, high-end living spaces that blend comfort with modern aesthetics.</span></div>
-          </li>
-          <li>
-            <div><strong>Commercial</strong><span>Efficient, professional environments that foster productivity and brand identity.</span></div>
-          </li>
-          <li>
-            <div><strong>Hospitality</strong><span>Immersive, functional spaces for the service industry that prioritize guest experience.</span></div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ Mission & Vision ============ -->
-    <section class="mission" id="mission">
-      <div class="container mission-grid">
-        <div class="reveal">
-          <span class="eyebrow">What drives us</span>
-          <h2>Our mission<br>and vision.</h2>
-          <p>Two decades of turnkey execution, guided by the same founding principles.</p>
-        </div>
-        <div class="mission-cards reveal">
-          <div class="mission-card">
-            <h3>Mission</h3>
-            <p>To deliver exceptional turnkey solutions that transform architectural visions into tangible realities — a seamless, stress-free journey from concept to completion, and the gold standard in craftsmanship across residential, commercial, and hospitality sectors.</p>
-          </div>
-          <div class="mission-card">
-            <h3>Vision</h3>
-            <p>To manage every project phase from initial concept to final handover, delivering precision-engineered designs with high-quality execution within stipulated timelines — integrating modern aesthetics with functional excellence to exceed client expectations.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Goals ============ -->
-    <section id="goals">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Looking ahead</span>
-            <h2>Our goals</h2>
-          </div>
-          <p>What we're building toward, beyond the next handover.</p>
-        </div>
-
-        <div class="goals-grid reveal">
-          <div class="goal-card">
-            <h3>Craft personalized, timeless designs</h3>
-            <p>To consistently deliver interior spaces that reflect our clients' unique stories, lifestyles, and values — combining aesthetics with lasting functionality.</p>
-          </div>
-          <div class="goal-card">
-            <h3>Foster a culture of creative excellence</h3>
-            <p>To continuously nurture innovation and craftsmanship across our team of designers, project managers, and artisans — encouraging growth, collaboration, and pride in every project.</p>
-          </div>
-          <div class="goal-card">
-            <h3>Grow with purpose</h3>
-            <p>To grow our presence across new cities and design segments, while staying true to our core values of quality, transparency, and heartfelt service.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Project lightbox ============ -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-      <div class="lightbox-figure">
-        <img id="lightbox-img" src="" alt="">
-        <p class="lightbox-caption" id="lightbox-caption"></p>
-      </div>
-      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
-      </button>
-      <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Next image">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-
-    <!-- ============ Why us ============ -->
-    <section class="why" id="why">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="eyebrow">Why choose us</span>
-            <h2>Built on trust,<br>proven by numbers.</h2>
-          </div>
-          <p>Six reasons Mumbai homeowners and businesses keep coming back to SK Interior LLP.</p>
-        </div>
-
-        <div class="why-grid reveal">
-          <div class="why-card">
-            <h3>22+ years of experience</h3>
-            <p>Founded in 2006 by self-taught designer Umesh Vishwakarma, our journey is built on deep expertise, innovation, and a personal touch.</p>
-          </div>
-          <div class="why-card">
-            <h3>350+ projects delivered</h3>
-            <p>From cozy homes to luxury spaces and commercial interiors, we've crafted environments that reflect personality and purpose.</p>
-          </div>
-          <div class="why-card">
-            <h3>End-to-end execution</h3>
-            <p>We handle everything — from concept and material selection to execution — so you enjoy a seamless, worry-free experience.</p>
-          </div>
-          <div class="why-card">
-            <h3>Dedicated team of 150+ experts</h3>
-            <p>Our skilled craftsmen, designers, and project managers work together to bring creativity and precision to every corner.</p>
-          </div>
-          <div class="why-card">
-            <h3>Custom designs with heart</h3>
-            <p>We don't believe in one-size-fits-all. Every design is personal, functional, and tailored to your lifestyle and story.</p>
-          </div>
-          <div class="why-card">
-            <h3>On-time, on-budget delivery</h3>
-            <p>We respect your time and investment — delivering stunning results without surprises.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ Team ============ -->
     <section id="team">
       <div class="container">
@@ -988,13 +863,87 @@
       </div>
     </section>
 
+    <!-- ============ Clients ============ -->
+    <section class="clients" id="clients">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Trusted by</span>
+            <h2>Our valued clients</h2>
+          </div>
+          <p>Leading names in banking, real estate and business who have trusted us with their spaces.</p>
+        </div>
+
+        <ul class="clients-panel reveal">
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/sbi.svg" alt="State Bank of India logo" width="186" height="64" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">State Bank of India</strong>
+            <span class="client-sector">Banking</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/mahindra.svg" alt="Mahindra Lifespaces logo" width="264" height="64" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Mahindra Lifespaces</strong>
+            <span class="client-sector">Real estate</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo client-logo--tall">
+              <img src="assets/images/clients/newa.svg" alt="Newa Group logo" width="64" height="64" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Newa Group</strong>
+            <span class="client-sector">Real estate</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/oberoi.svg" alt="Oberoi Realty logo" width="140" height="64" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Oberoi Realty</strong>
+            <span class="client-sector">Real estate</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo client-logo--tall">
+              <img src="assets/images/clients/aaryan.png" alt="Aaryan Enterprises logo" width="258" height="146" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Aaryan Enterprises</strong>
+            <span class="client-sector">Business</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/clancy.png" alt="Clancy Global logo" width="317" height="137" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Clancy Global</strong>
+            <span class="client-sector">Business</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/jasfo.png" alt="Jasfo Design logo" width="291" height="127" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">Jasfo Design</strong>
+            <span class="client-sector">Design</span>
+          </li>
+          <li class="client-cell">
+            <div class="client-logo">
+              <img src="assets/images/clients/kund.png" alt="KUND per square unit logo" width="129" height="54" loading="lazy" decoding="async">
+            </div>
+            <strong class="client-name">KUND</strong>
+            <span class="client-sector">Per square unit</span>
+          </li>
+        </ul>
+
+        <p class="clients-note reveal">Proud to have partnered with them on projects across residential, commercial and hospitality.</p>
+      </div>
+    </section>
+
     <!-- ============ Contact ============ -->
     <section class="contact" id="contact">
       <div class="container contact-grid">
         <div class="contact-info reveal">
-          <span class="eyebrow">Get in touch</span>
-          <h2>Let's begin your<br>interior journey.</h2>
-          <p>Tell us a little about your space and what you have in mind — we'll get back to you to plan the next step.</p>
+          <span class="eyebrow">Request a callback</span>
+          <h2>Tell us about your space. We&rsquo;ll call you back.</h2>
+          <p>Share a few details and our team will call you at the time you pick to plan a site visit.</p>
 
           <div class="info-list">
             <div class="info-row">
@@ -1062,31 +1011,118 @@
           </div>
         </div>
 
-        <form class="contact-form reveal" id="contact-form" novalidate>
-          <div class="form-row">
-            <label for="cf-name">Name</label>
-            <input type="text" id="cf-name" name="name" placeholder="Your full name" maxlength="80" required>
-          </div>
-          <div class="form-row">
-            <label for="cf-email">Email</label>
-            <input type="email" id="cf-email" name="email" placeholder="you@email.com" maxlength="80" required>
-          </div>
-          <div class="form-row">
-            <label for="cf-phone">Phone</label>
-            <input type="tel" id="cf-phone" name="phone" placeholder="+91 90000 00000" maxlength="20">
-          </div>
-          <div class="form-row">
-            <label for="cf-message">Tell us about your project</label>
-            <textarea id="cf-message" name="message" wrap="soft" placeholder="Space type, size, and what you have in mind..."></textarea>
-          </div>
-
+        <form class="contact-form enq-form reveal" id="contact-form" novalidate>
+          <fieldset class="enq-group">
+            <legend>About your project</legend>
+            <div class="enq-row">
+              <div class="form-row">
+                <label for="cf-role">I am a</label>
+                <select id="cf-role" name="role">
+                  <option value="">Select</option>
+                  <option>Homeowner</option>
+                  <option>Builder / developer</option>
+                  <option>Business owner</option>
+                  <option>Doctor / clinic owner</option>
+                  <option>Architect / consultant</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="cf-service">Service needed</label>
+                <select id="cf-service" name="service">
+                  <option value="">Select</option>
+                  <option>Design</option>
+                  <option>Build</option>
+                  <option>Design &amp; Build (turnkey)</option>
+                </select>
+              </div>
+            </div>
+            <div class="enq-row">
+              <div class="form-row">
+                <label for="cf-space">Type of space</label>
+                <select id="cf-space" name="space">
+                  <option value="">Select</option>
+                  <option>Home</option>
+                  <option>Office</option>
+                  <option>Bank / branch</option>
+                  <option>Clinic / hospital</option>
+                  <option>Retail / hospitality</option>
+                  <option>Lobby / clubhouse</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="cf-area">Carpet area</label>
+                <select id="cf-area" name="area">
+                  <option value="">Select</option>
+                  <option>Under 1,000 sq ft</option>
+                  <option>1,000 &ndash; 3,000 sq ft</option>
+                  <option>3,000 &ndash; 10,000 sq ft</option>
+                  <option>Above 10,000 sq ft</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="enq-group">
+            <legend>Your details</legend>
+            <div class="form-row">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" name="name" autocomplete="name" maxlength="80" required>
+            </div>
+            <div class="enq-row">
+              <div class="form-row">
+                <label for="cf-phone">Mobile number</label>
+                <input type="tel" id="cf-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20">
+              </div>
+              <div class="form-row">
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" name="email" autocomplete="email" maxlength="80" required>
+              </div>
+            </div>
+            <div class="enq-row">
+              <div class="form-row">
+                <label for="cf-city">City</label>
+                <input type="text" id="cf-city" name="city" autocomplete="address-level2" maxlength="60">
+              </div>
+              <div class="form-row">
+                <label for="cf-time">Best time to call</label>
+                <select id="cf-time" name="callback">
+                  <option value="">Any time</option>
+                  <option>10 AM &ndash; 1 PM</option>
+                  <option>1 PM &ndash; 4 PM</option>
+                  <option>4 PM &ndash; 7 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="cf-message">Anything else we should know? <span class="enq-opt">(optional)</span></label>
+              <textarea id="cf-message" name="message" wrap="soft" rows="3"></textarea>
+            </div>
+          </fieldset>
           <div class="form-foot">
-            <span class="form-note" id="form-status">We usually reply within one business day.</span>
-            <button type="submit" class="btn btn-primary" id="form-submit">Send message</button>
+            <span class="form-note" id="form-status">We usually call back within one business day.</span>
+            <button type="submit" class="btn btn-primary" id="form-submit">Request a callback</button>
           </div>
         </form>
       </div>
     </section>
+
+    <!-- ============ Project lightbox ============ -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <button class="lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous image">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button class="lightbox-next" id="lightbox-next" type="button" aria-label="Next image">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
 
   </main>
 
@@ -1104,11 +1140,12 @@
         <div class="footer-col">
           <h4>Explore</h4>
           <ul>
-            <li><a href="#projects"><span class="walk-rail-label">Projects</span></a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#clients">Clients</a></li>
             <li><a href="#about">About us</a></li>
             <li><a href="#why">Why us</a></li>
+            <li><a href="#process">How we work</a></li>
             <li><a href="#team">Team</a></li>
           </ul>
         </div>
@@ -1133,7 +1170,6 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=14"></script>
-  <script src="assets/js/walk.min.js?v=1" defer></script>
+  <script src="assets/js/main.js?v=15"></script>
 </body>
 </html>
