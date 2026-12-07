@@ -399,6 +399,17 @@
       formStatus.textContent = "Sending your message...";
 
       var formData = new FormData(contactForm);
+      var extras = [
+        ["I am a", "role"], ["Service", "service"], ["Space", "space"],
+        ["Area", "area"], ["City", "city"], ["Call between", "callback"]
+      ].map(function (pair) {
+        var v = (formData.get(pair[1]) || "").toString().trim();
+        return v ? pair[0] + ": " + v : "";
+      }).filter(Boolean);
+      if (extras.length) {
+        var msg = (formData.get("message") || "").toString().trim();
+        formData.set("message", extras.join("\n") + (msg ? "\n\n" + msg : ""));
+      }
 
       fetch(CONTACT_FORM_ENDPOINT, {
         method: "POST",
@@ -441,7 +452,7 @@
     });
   }
 
-  /* ---------- walkthrough "See all photos" -> filtered gallery ---------- */
+  /* ---------- "View project" -> open that project's photos in the lightbox ---------- */
   document.querySelectorAll("[data-open-category]").forEach(function (link) {
     link.addEventListener("click", function (ev) {
       var cat = link.getAttribute("data-open-category");
@@ -449,8 +460,8 @@
       if (!btn) return;
       ev.preventDefault();
       btn.click();
-      var target = document.getElementById("projects");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      var first = document.querySelector('.project-item[data-category="' + cat + '"]');
+      if (first) first.click();
     });
   });
 
@@ -469,4 +480,74 @@
     });
     setService(serviceCards[0]);
   }
+
+  /* ---------- hero: slow crossfade between three projects ---------- */
+  var hxSlides = document.querySelectorAll(".hx-slide");
+  var hxNames = document.querySelectorAll(".hx-slide-names li");
+  if (hxSlides.length > 1 && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    var hxIndex = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      hxSlides[hxIndex].classList.remove("is-active");
+      if (hxNames[hxIndex]) hxNames[hxIndex].classList.remove("is-active");
+      hxIndex = (hxIndex + 1) % hxSlides.length;
+      hxSlides[hxIndex].classList.add("is-active");
+      if (hxNames[hxIndex]) hxNames[hxIndex].classList.add("is-active");
+    }, 6500);
+  }
+
+  /* ---------- flagship projects: sector tabs ---------- */
+  var fpTabs = document.querySelectorAll(".fp-tab");
+  var fpCards = document.querySelectorAll(".fp-card");
+  var fpEmpty = document.querySelector(".fp-empty");
+  fpTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var sector = tab.getAttribute("data-sector");
+      fpTabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("is-active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      var shown = 0;
+      fpCards.forEach(function (card) {
+        var match = sector === "all" || card.getAttribute("data-sector") === sector;
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (fpEmpty) fpEmpty.hidden = shown > 0;
+      var grid = document.querySelector(".fp-grid");
+      if (grid) grid.classList.toggle("is-filtered", sector !== "all");
+    });
+  });
+
+  /* ---------- the way we work: tabs (arrow keys move between steps) ---------- */
+  var wowTabs = Array.prototype.slice.call(document.querySelectorAll(".wow-tab"));
+  var selectWow = function (tab, focus) {
+    wowTabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle("is-active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) {
+        panel.hidden = !on;
+        panel.classList.toggle("is-active", on);
+      }
+    });
+    if (focus) tab.focus();
+  };
+  wowTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectWow(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") next = wowTabs[(i + 1) % wowTabs.length];
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = wowTabs[(i - 1 + wowTabs.length) % wowTabs.length];
+      if (e.key === "Home") next = wowTabs[0];
+      if (e.key === "End") next = wowTabs[wowTabs.length - 1];
+      if (next) {
+        e.preventDefault();
+        selectWow(next, true);
+      }
+    });
+  });
 })();
