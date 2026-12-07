@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/images/logo-96x81.png">
 
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=21">
+  <link rel="stylesheet" href="assets/css/main.css?v=24">
 </head>
 <body>
 
@@ -168,49 +168,44 @@
             <h2>Work you can walk into.</h2>
           </div>
           <div class="fp-tabs" role="tablist" aria-label="Filter projects by sector">
-            <button type="button" role="tab" class="fp-tab is-active" aria-selected="true" data-sector="all">All</button>
+            <button type="button" role="tab" class="fp-tab is-active" aria-selected="true" data-sector="workspace">Workspaces</button>
             <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="residence">Residences</button>
-            <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="workspace">Workspaces</button>
             <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="hospitality">Hospitality</button>
             <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="healthcare">Healthcare</button>
           </div>
         </div>
 
-        <div class="fp-grid reveal">
+        <div class="fp-grid is-filtered reveal">
           <article class="fp-card fp-card--wide" data-sector="workspace">
             <div class="fp-img"><img src="assets/images/projects/sbi-office-125000-1.jpg" alt="SBI Office, Newa BKC" loading="lazy"></div>
             <div class="fp-body">
               <h3>SBI Office, Newa BKC</h3>
               <p>A full office floor for State Bank of India &mdash; workstations, cabins, meeting rooms and reception.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>1,25,000 sq ft</dd></div><div><dt>Value</dt><dd>₹12.75 Cr</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="sbi-office">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>1,25,000 sq ft</dd></div><div><dt>Value</dt><dd>₹12.75 Cr</dd></div></dl><button type="button" class="link-arrow" data-open-category="sbi-office">View project</button></div>
             </div>
           </article>
-          <article class="fp-card" data-sector="hospitality">
+          <article class="fp-card" data-sector="hospitality" hidden>
             <div class="fp-img"><img src="assets/images/projects/clubhouse-newa-8000-1.jpg" alt="Clubhouse, Newa Bhakti Park" loading="lazy"></div>
             <div class="fp-body">
               <h3>Clubhouse, Newa Bhakti Park</h3>
               <p>Residents&rsquo; clubhouse with a multipurpose hall and lounge.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>8,000+ sq ft</dd></div><div><dt>Value</dt><dd>₹3 Cr</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="clubhouse">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>8,000+ sq ft</dd></div><div><dt>Value</dt><dd>₹3 Cr</dd></div></dl><button type="button" class="link-arrow" data-open-category="clubhouse">View project</button></div>
             </div>
           </article>
-          <article class="fp-card" data-sector="residence">
+          <article class="fp-card" data-sector="residence" hidden>
             <div class="fp-img"><img src="assets/images/projects/duplex-airoli-3800-1.jpg" alt="Duplex flat, Airoli" loading="lazy"></div>
             <div class="fp-body">
               <h3>Duplex Flat, Airoli</h3>
               <p>A two-level family home with custom wardrobes and feature walls.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>3,800 sq ft</dd></div><div><dt>Value</dt><dd>₹2.5 Cr</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="duplex-airoli">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>3,800 sq ft</dd></div><div><dt>Value</dt><dd>₹2.5 Cr</dd></div></dl><button type="button" class="link-arrow" data-open-category="duplex-airoli">View project</button></div>
             </div>
           </article>
-          <article class="fp-card" data-sector="residence">
+          <article class="fp-card" data-sector="residence" hidden>
             <div class="fp-img"><img src="assets/images/projects/sheth-montana-2050-1.jpg" alt="Sheth Montana, Mulund" loading="lazy"></div>
             <div class="fp-body">
               <h3>Sheth Montana, Mulund</h3>
               <p>A 5 BHK apartment finished end to end, from ceilings to loose furniture.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>2,050 sq ft</dd></div><div><dt>Value</dt><dd>₹1.5 Cr</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="sheth-montana">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>2,050 sq ft</dd></div><div><dt>Value</dt><dd>₹1.5 Cr</dd></div></dl><button type="button" class="link-arrow" data-open-category="sheth-montana">View project</button></div>
             </div>
           </article>
           <article class="fp-card" data-sector="workspace">
@@ -218,26 +213,23 @@
             <div class="fp-body">
               <h3>B Wing Lobby, Newa Bhakti Park</h3>
               <p>A double-height entrance lobby with a statement chandelier.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>2,500 sq ft</dd></div><div><dt>Value</dt><dd>₹1.2 Cr</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="lobby">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>2,500 sq ft</dd></div><div><dt>Value</dt><dd>₹1.2 Cr</dd></div></dl><button type="button" class="link-arrow" data-open-category="lobby">View project</button></div>
             </div>
           </article>
-          <article class="fp-card" data-sector="residence">
+          <article class="fp-card" data-sector="residence" hidden>
             <div class="fp-img"><img src="assets/images/projects/newa-bhakti-1450-1.jpg" alt="804, Newa Bhakti Park, Airoli" loading="lazy"></div>
             <div class="fp-body">
               <h3>804, Newa Bhakti Park, Airoli</h3>
               <p>An open living and dining space with layered ceiling lighting.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>1,450 sq ft</dd></div><div><dt>Value</dt><dd>₹70 Lakhs</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="newa-bhakti">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>1,450 sq ft</dd></div><div><dt>Value</dt><dd>₹70 Lakhs</dd></div></dl><button type="button" class="link-arrow" data-open-category="newa-bhakti">View project</button></div>
             </div>
           </article>
-          <article class="fp-card fp-card--row" data-sector="healthcare">
+          <article class="fp-card fp-card--row" data-sector="healthcare" hidden>
             <div class="fp-img"><img src="assets/images/projects/samata-clinic-450-1.jpg" alt="Samata Clinic, Mulund West" loading="lazy"></div>
             <div class="fp-body">
               <h3>Samata Clinic, Mulund West</h3>
               <p>A compact clinic with consultation room, waiting area and storage.</p>
-              <dl class="fp-meta"><div><dt>Area</dt><dd>450 sq ft</dd></div><div><dt>Value</dt><dd>₹45 Lakhs</dd></div></dl>
-              <button type="button" class="link-arrow" data-open-category="samata-clinic">View project</button>
+              <div class="fp-foot"><dl class="fp-meta"><div><dt>Area</dt><dd>450 sq ft</dd></div><div><dt>Value</dt><dd>₹45 Lakhs</dd></div></dl><button type="button" class="link-arrow" data-open-category="samata-clinic">View project</button></div>
             </div>
           </article>
         </div>
@@ -1167,6 +1159,6 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/main.js?v=22"></script>
 </body>
 </html>
