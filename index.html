@@ -13,34 +13,44 @@
   <link rel="icon" type="image/png" href="assets/images/logo-96x81.png">
 
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=24">
+  <link rel="stylesheet" href="assets/css/main.css?v=26">
 </head>
 <body>
 
   <!-- ============ Header ============ -->
-  <header class="site-header">
-    <div class="container nav-inner">
+  <header class="site-header site-header--center">
+    <div class="container hdr-top">
+      <span class="hdr-side" aria-hidden="true"></span>
       <a href="#top" class="brand">
         <img src="assets/images/logo-96x81.png" alt="SK Interior LLP logo">
         <span class="brand-name">SK Interior LLP</span>
       </a>
-
-      <nav class="nav-links" id="nav-links">
-        <a href="#about">Who we are</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#process">How we work</a>
-        <a href="#why">Why us</a>
-        <a href="#clients">Clients</a>
-      </nav>
-
       <div class="nav-cta">
-        <a href="#contact" class="btn btn-primary btn-sm">Book a consultation</a>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="#contact" class="btn btn-sm hdr-cta">Book a consultation</a>
       </div>
     </div>
+
+    <nav class="hdr-types" aria-label="Types of work">
+      <ul class="container">
+        <li><a href="#projects" data-jump-sector="residence">Residential</a></li>
+        <li><a href="#projects" data-jump-sector="workspace">Workspaces</a></li>
+        <li><a href="#projects" data-jump-sector="workspace">Banking</a></li>
+        <li><a href="#projects" data-jump-sector="healthcare">Healthcare</a></li>
+        <li><a href="#projects" data-jump-sector="hospitality">Hospitality</a></li>
+        <li><a href="#projects" data-jump-sector="hospitality">Clubhouses</a></li>
+        <li><a href="#projects" data-jump-sector="workspace">Lobbies</a></li>
+      </ul>
+    </nav>
+
+    <!-- main menu hidden for now (kept for later) -->
+    <nav class="nav-links" id="nav-links" hidden>
+      <a href="#about">Who we are</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">How we work</a>
+      <a href="#why">Why us</a>
+      <a href="#clients">Clients</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -79,13 +89,6 @@
           <p>Founded in 2006 by Umesh Vishwakarma, SK Interior LLP is a turnkey interior firm from Mulund, Mumbai. One team handles the design, civil work, carpentry, electricals, lighting and finishing &mdash; so you deal with one partner from the first site visit to the day you get the keys.</p>
           <p>350+ projects later, we work across homes, offices, banks, clinics and hospitality spaces, from a 450 sq ft clinic to a 1,25,000 sq ft office floor.</p>
           <a href="#contact" class="link-arrow">Request a consultation</a>
-          <div class="wwa-founder">
-            <img src="assets/images/team/umesh-vishwakarma.jpg" alt="Umesh Vishwakarma" width="56" height="56" loading="lazy">
-            <div>
-              <strong>Umesh Vishwakarma</strong>
-              <span>Founder &amp; Director</span>
-            </div>
-          </div>
         </div>
         <div class="wwa-media reveal">
           <img src="assets/images/projects/sheth-montana-2050-4.jpg" alt="Finished bedroom at Sheth Montana, Mulund" loading="lazy">
@@ -242,13 +245,13 @@
       <div class="container">
         <div class="wow-head reveal">
           <span class="eyebrow">The way we work</span>
-          <h2>Four stages, one team, no hand&#8209;offs.</h2>
-          <p>Every project moves through the same four stages, run by the same people, so nothing gets lost between a designer and a contractor.</p>
+          <h2>Five stages, one team, no hand&#8209;offs.</h2>
+          <p>Every project moves through the same five stages, run by the same people, so nothing gets lost between a designer and a contractor.</p>
         </div>
         <div class="wow-wrap reveal">
           <div class="wow-tabs" role="tablist" aria-label="Stages of a project" aria-orientation="vertical">
             <button type="button" role="tab" class="wow-tab is-active" id="wow-t1" aria-controls="wow-p1" aria-selected="true">
-              <span class="wow-step">Step 1</span><span class="wow-name">Consult</span>
+              <span class="wow-step">Step 1</span><span class="wow-name">Strategy</span>
             </button>
             <button type="button" role="tab" class="wow-tab" id="wow-t2" aria-controls="wow-p2" aria-selected="false" tabindex="-1">
               <span class="wow-step">Step 2</span><span class="wow-name">Design</span>
@@ -257,20 +260,23 @@
               <span class="wow-step">Step 3</span><span class="wow-name">Build</span>
             </button>
             <button type="button" role="tab" class="wow-tab" id="wow-t4" aria-controls="wow-p4" aria-selected="false" tabindex="-1">
-              <span class="wow-step">Step 4</span><span class="wow-name">Handover &amp; care</span>
+              <span class="wow-step">Step 4</span><span class="wow-name">Material selection</span>
+            </button>
+            <button type="button" role="tab" class="wow-tab" id="wow-t5" aria-controls="wow-p5" aria-selected="false" tabindex="-1">
+              <span class="wow-step">Step 5</span><span class="wow-name">Service</span>
             </button>
           </div>
           <div class="wow-panels">
             <div class="wow-panel is-active" role="tabpanel" id="wow-p1" aria-labelledby="wow-t1">
               <div class="wow-panel-img"><img src="assets/images/space20planning-883x496.webp" alt="Space planning drawings" loading="lazy"></div>
               <div class="wow-panel-body">
-                <h3>We listen, visit and measure.</h3>
-                <p>We start at your site: how you&rsquo;ll use the space, your budget and your timeline. You leave the first meeting with a clear scope.</p>
+                <h3>We plan the project before anything is drawn.</h3>
+                <p>We visit your site, understand how the space will be used, and agree the scope, budget and timeline with you up front.</p>
                 <ul>
                   <li>Free first site visit in Mumbai</li>
                   <li>Requirement and budget discussion</li>
                   <li>Detailed site measurement</li>
-                  <li>Written scope and indicative timeline</li>
+                  <li>Written scope and project timeline</li>
                 </ul>
                 <a href="#contact" class="btn btn-primary">Get started</a>
               </div>
@@ -279,11 +285,11 @@
               <div class="wow-panel-img"><img src="assets/images/469673461-122193527882192887-3149158123105357282-n-960x540.webp" alt="3D design render" loading="lazy"></div>
               <div class="wow-panel-body">
                 <h3>You see it before we build it.</h3>
-                <p>Layouts, 3D views and material samples, revised with you until every room is signed off &mdash; along with a firm quotation.</p>
+                <p>Layouts, 3D views and lighting plans, revised with you until every room is signed off, with an itemised quotation.</p>
                 <ul>
                   <li>Space planning and furniture layouts</li>
                   <li>3D renders and walkthroughs</li>
-                  <li>Material, finish and lighting selection</li>
+                  <li>Ceiling and lighting design</li>
                   <li>Itemised quotation and schedule</li>
                 </ul>
                 <a href="#contact" class="btn btn-primary">Get started</a>
@@ -293,7 +299,7 @@
               <div class="wow-panel-img"><img src="assets/images/projects/duplex-airoli-3800-4.jpg" alt="Carpentry and finishing on site" loading="lazy"></div>
               <div class="wow-panel-body">
                 <h3>Our own team on your site.</h3>
-                <p>A project manager runs the site every day with our craftsmen &mdash; civil, carpentry, ceilings, electricals and painting in the right order.</p>
+                <p>A project manager runs the site every day with our craftsmen: civil, carpentry, ceilings, electricals and painting in the right order.</p>
                 <ul>
                   <li>Dedicated project manager</li>
                   <li>In-house craftsmen and supervisors</li>
@@ -304,6 +310,20 @@
               </div>
             </div>
             <div class="wow-panel" role="tabpanel" id="wow-p4" aria-labelledby="wow-t4" hidden>
+              <div class="wow-panel-img"><img src="assets/images/projects/duplex-airoli-3800-2.jpg" alt="Wardrobe and wall finishes" loading="lazy"></div>
+              <div class="wow-panel-body">
+                <h3>Finishes you choose in person.</h3>
+                <p>We take you through laminates, veneers, stone, tiles, fabrics and hardware, and source everything from trusted suppliers at fair prices.</p>
+                <ul>
+                  <li>Samples and mock-ups for approval</li>
+                  <li>Laminates, veneers, stone and tiles</li>
+                  <li>Hardware, fabrics and light fittings</li>
+                  <li>Brand-genuine materials with bills</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get started</a>
+              </div>
+            </div>
+            <div class="wow-panel" role="tabpanel" id="wow-p5" aria-labelledby="wow-t5" hidden>
               <div class="wow-panel-img"><img src="assets/images/projects/sheth-montana-2050-2.jpg" alt="Finished room ready for handover" loading="lazy"></div>
               <div class="wow-panel-body">
                 <h3>Keys in hand, and we stay reachable.</h3>
@@ -1159,6 +1179,6 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=22"></script>
+  <script src="assets/js/main.js?v=25"></script>
 </body>
 </html>
