@@ -550,4 +550,12 @@
       }
     });
   });
+
+  /* ---------- header work types: jump to that sector in flagship projects ---------- */
+  document.querySelectorAll("[data-jump-sector]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var tab = document.querySelector('.fp-tab[data-sector="' + link.getAttribute("data-jump-sector") + '"]');
+      if (tab) tab.click();
+    });
+  });
 })();
