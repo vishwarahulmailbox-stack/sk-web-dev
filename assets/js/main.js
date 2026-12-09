@@ -558,4 +558,17 @@
       if (tab) tab.click();
     });
   });
+
+  /* ---------- header: transparent over the hero, solid once it scrolls away ---------- */
+  var heroEl = document.getElementById("hero");
+  var centerHeader = document.querySelector(".site-header--center");
+  if (heroEl && centerHeader) {
+    var checkHero = function () {
+      var past = heroEl.getBoundingClientRect().bottom <= centerHeader.offsetHeight;
+      centerHeader.classList.toggle("is-past-hero", past);
+    };
+    window.addEventListener("scroll", checkHero, { passive: true });
+    window.addEventListener("resize", checkHero);
+    checkHero();
+  }
 })();
