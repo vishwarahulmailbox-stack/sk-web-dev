@@ -4469,3 +4469,199 @@ html {
   backdrop-filter: blur(16px) saturate(1.3);
   -webkit-backdrop-filter: blur(16px) saturate(1.3);
 }
+
+/* ==========================================================================
+   Type system — one family, one scale, used everywhere.
+   Fluid sizes run from 360px phones to 1440px desktops. Placed last and
+   marked !important on purpose so older section rules can't drift.
+   ========================================================================== */
+
+:root {
+  --fs-display: clamp(2.25rem, 1.6rem + 2.9vw, 4rem);      /* 36 → 64 */
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.55vw, 2.5rem);        /* 28 → 40 */
+  --fs-h3-lg: clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);   /* 22 → 28 */
+  --fs-h3: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);  /* 17 → 19 */
+  --fs-stat: clamp(2rem, 1.7rem + 1.3vw, 2.75rem);         /* 32 → 44 */
+  --fs-lead: clamp(1.0625rem, 1.03rem + 0.15vw, 1.1875rem);/* 17 → 19 */
+  --fs-body: 1rem;                                          /* 16 */
+  --fs-ui: 0.9375rem;                                       /* 15: buttons, nav */
+  --fs-small: 0.875rem;                                     /* 14: labels, meta */
+  --fs-xs: 0.8125rem;                                       /* 13: tags, badges */
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body) !important;
+}
+
+/* display + headings */
+.hx h1 {
+  font-size: var(--fs-display) !important;
+  font-weight: 700 !important;
+  line-height: 1.05 !important;
+}
+
+main h2,
+.adv-title {
+  font-size: var(--fs-h2) !important;
+  font-weight: 650 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.wow-panel-body h3,
+.svc-body h3,
+.team-featured__body h3 {
+  font-size: var(--fs-h3-lg) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+}
+
+.fp-body h3,
+.why2-card h3,
+.wwa-mv h3,
+.team-card h3,
+.ongoing-list li strong,
+.enq-group legend,
+.wow-name {
+  font-size: var(--fs-h3) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.adv-grid dd,
+.stat-num {
+  font-size: var(--fs-stat) !important;
+  font-weight: 650 !important;
+}
+
+.site-header--center .brand-name {
+  font-size: clamp(1.125rem, 0.95rem + 0.85vw, 1.75rem) !important;
+  font-weight: 700 !important;
+}
+
+/* lead paragraphs */
+.hx-lede,
+.wow-head p,
+.wwa-copy p,
+.testi-quote,
+.clients-note {
+  font-size: var(--fs-lead) !important;
+  line-height: 1.6 !important;
+}
+
+.testi-quote,
+.clients-note {
+  font-weight: 400 !important;
+}
+
+/* body copy */
+main p,
+main li,
+.info-value,
+.contact a,
+.form-row input,
+.form-row select,
+.form-row textarea {
+  font-size: var(--fs-body);
+}
+
+.fp-body p,
+.why2-card p,
+.wwa-mv p,
+.svc-body p,
+.wow-panel-body p,
+.wow-panel-body li,
+.svc-body li,
+.team-featured__body p,
+.section-head p,
+.walk-lede,
+.contact-info p {
+  font-size: var(--fs-body) !important;
+  line-height: 1.6 !important;
+}
+
+/* buttons, nav, links */
+.btn,
+.link-arrow,
+.fp-tab,
+.hdr-types a,
+.nav-links a,
+.wa-float__label {
+  font-size: var(--fs-ui) !important;
+}
+
+.btn-sm,
+.fp-grid .fp-foot .link-arrow {
+  font-size: var(--fs-small) !important;
+}
+
+/* labels, meta, secondary text */
+.eyebrow,
+.hx-kicker,
+.filter-btn,
+.form-row label,
+.info-label,
+.ongoing-place,
+.team-role,
+.adv-grid dt,
+.stat-label,
+.hx-slide-names,
+.wow-step,
+.svc-sectors li,
+.form-note,
+.client-name,
+.site-footer a,
+.site-footer p,
+.site-footer span {
+  font-size: var(--fs-small) !important;
+}
+
+.hx-kicker {
+  font-size: var(--fs-ui) !important;
+}
+
+/* tags and badges: never below 13px */
+.project-tag,
+.client-sector,
+.ongoing-status,
+.ongoing-area,
+.fp-badge,
+.fp-meta dt,
+.testi-mark,
+.enq-opt,
+.site-footer h4 {
+  font-size: var(--fs-xs) !important;
+}
+
+.fp-meta dd {
+  font-size: var(--fs-small) !important;
+}
+
+/* the footer brand line reads as a heading */
+.site-footer .footer-brand span:first-of-type,
+.site-footer .footer-brand strong {
+  font-size: var(--fs-h3) !important;
+  font-weight: 600 !important;
+}
+
+.hx-slide-names li,
+.svc-sectors li {
+  font-size: var(--fs-small) !important;
+}
+
+.testi-author strong,
+.testimonials strong {
+  font-size: var(--fs-ui) !important;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
