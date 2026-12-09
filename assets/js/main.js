@@ -179,12 +179,14 @@
         countIo.unobserve(el);
         var target = parseInt(el.getAttribute("data-count"), 10);
         var start = null;
-        var duration = 1400;
+        var duration = target > 1000 ? 1800 : 1400;
         var step = function (ts) {
           if (start === null) start = ts;
           var t = Math.min((ts - start) / duration, 1);
           var eased = 1 - Math.pow(1 - t, 3);
-          el.textContent = Math.round(target * eased) + "+";
+          // Indian digit grouping (1,25,000); suffix defaults to "+"
+          var suffix = el.hasAttribute("data-suffix") ? el.getAttribute("data-suffix") : "+";
+          el.textContent = Math.round(target * eased).toLocaleString("en-IN") + suffix;
           if (t < 1) window.requestAnimationFrame(step);
         };
         window.requestAnimationFrame(step);
