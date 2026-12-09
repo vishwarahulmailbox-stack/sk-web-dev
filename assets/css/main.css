@@ -4669,3 +4669,29 @@ main li,
 .hx h1 {
   max-width: 17ch;
 }
+
+/* advantage band: four figures */
+.adv-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+.adv-grid > div {
+  border-top: 0 !important;
+  border-left: 0 !important;
+}
+
+.adv-grid > div + div {
+  border-left: 1px solid var(--line) !important;
+}
+
+@media (max-width: 860px) {
+  .adv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .adv-grid > div:nth-child(odd) {
+    border-left: 0 !important;
+  }
+  .adv-grid > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line) !important;
+  }
+}
