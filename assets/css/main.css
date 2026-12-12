@@ -4697,35 +4697,31 @@ main li,
 }
 
 /* ==========================================================================
-   Logo: crisp SVG on a small white plate, so the navy half never sinks into
-   the dark green header / footer and the edges stay clean.
+   Logo: crisp SVG, no background plate (same size as before)
    ========================================================================== */
 
 .site-header--center .brand img,
-.site-header--center.is-scrolled .brand img,
-.footer-brand img {
-  box-sizing: content-box;
-  width: 42px;
+.site-header--center.is-scrolled .brand img {
+  width: 52px;
   height: auto;
-  aspect-ratio: 97 / 81;
-  padding: 6px 7px;
-  background: #fff;
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
-  image-rendering: auto;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .footer-brand img {
-  width: 34px;
-  padding: 5px 6px;
-  border-radius: 8px;
+  width: auto;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 @media (max-width: 640px) {
   .site-header--center .brand img,
   .site-header--center.is-scrolled .brand img {
-    width: 32px;
-    padding: 5px 6px;
-    border-radius: 8px;
+    width: 38px;
   }
 }
