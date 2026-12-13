@@ -4725,3 +4725,120 @@ main li,
     width: 38px;
   }
 }
+
+/* flagship: pills hidden, the header menu filters; a line says what is shown */
+.fp-tabs[hidden] {
+  display: none !important;
+}
+
+.fp-showing {
+  font-size: var(--fs-small);
+  color: var(--ink-faint);
+  max-width: 32rem;
+  margin: 0;
+}
+
+.fp-showing strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* hidden photo source for the project viewer */
+#gallery[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Making process: site clips and photos
+   ========================================================================== */
+
+.mk {
+  background: var(--paper);
+}
+
+.mk-head {
+  max-width: 44rem;
+  margin-bottom: 2.2rem;
+}
+
+.mk-head h2 {
+  margin: 1rem 0 0.8rem;
+}
+
+.mk-head p {
+  color: var(--ink-soft);
+}
+
+.mk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.mk-grid.is-collapsed .mk-extra {
+  display: none;
+}
+
+.mk-card {
+  position: relative;
+  margin: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mk-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--stone-deep);
+}
+
+.mk-badge {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  background: rgba(20, 59, 52, 0.85);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.mk-card figcaption {
+  padding: 0.9rem 1.1rem 1rem;
+  font-size: var(--fs-small);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.mk-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .mk-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mk-grid {
+    gap: 0.7rem;
+  }
+  .mk-card figcaption {
+    padding: 0.6rem 0.7rem 0.75rem;
+    font-size: var(--fs-xs);
+  }
+  .mk-grid.is-collapsed .mk-card:nth-child(n + 5) {
+    display: none;
+  }
+}

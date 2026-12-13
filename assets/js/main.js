@@ -510,6 +510,15 @@
         t.classList.toggle("is-active", on);
         t.setAttribute("aria-selected", on ? "true" : "false");
       });
+      var label = document.getElementById("fp-showing-label");
+      if (label) {
+        label.textContent = {
+          residence: "residential",
+          workspace: "office, banking and lobby",
+          hospitality: "hospitality and clubhouse",
+          healthcare: "healthcare"
+        }[sector] || sector;
+      }
       var shown = 0;
       fpCards.forEach(function (card) {
         var match = sector === "all" || card.getAttribute("data-sector") === sector;
@@ -573,4 +582,24 @@
     window.addEventListener("resize", checkHero);
     checkHero();
   }
+
+  /* ---------- making process: show more + one video at a time ---------- */
+  var mkGrid = document.getElementById("mk-grid");
+  var mkMore = document.getElementById("mk-more");
+  if (mkGrid && mkMore) {
+    mkMore.addEventListener("click", function () {
+      var open = mkGrid.classList.toggle("is-collapsed") === false;
+      mkMore.setAttribute("aria-expanded", open ? "true" : "false");
+      mkMore.textContent = open ? "Show fewer" : "Show all 18 clips and photos";
+      if (!open) mkGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  var mkVideos = document.querySelectorAll(".mk-card video");
+  mkVideos.forEach(function (v) {
+    v.addEventListener("play", function () {
+      mkVideos.forEach(function (o) {
+        if (o !== v && !o.paused) o.pause();
+      });
+    });
+  });
 })();

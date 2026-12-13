@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/main.css?v=36">
+  <link rel="stylesheet" href="assets/css/main.css?v=37">
 </head>
 <body>
 
@@ -35,7 +35,7 @@
     <nav class="hdr-types" aria-label="Types of work">
       <ul class="container">
         <li><a href="#projects" data-jump-sector="residence">Residential</a></li>
-        <li><a href="#projects" data-jump-sector="workspace">Workspaces</a></li>
+        <li><a href="#making">Making process</a></li>
         <li><a href="#projects" data-jump-sector="workspace">Banking</a></li>
         <li><a href="#projects" data-jump-sector="healthcare">Healthcare</a></li>
         <li><a href="#projects" data-jump-sector="hospitality">Hospitality</a></li>
@@ -172,7 +172,8 @@
             <span class="eyebrow">Our flagship projects</span>
             <h2>Work you can walk into.</h2>
           </div>
-          <div class="fp-tabs" role="tablist" aria-label="Filter projects by sector">
+          <p class="fp-showing" aria-live="polite">Showing <strong id="fp-showing-label">residential</strong> projects. Pick a type of work from the menu above to see more.</p>
+          <div class="fp-tabs" role="tablist" hidden aria-label="Filter projects by sector">
             <button type="button" role="tab" class="fp-tab is-active" aria-selected="true" data-sector="residence">Residences</button>
             <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="workspace">Workspaces</button>
             <button type="button" role="tab" class="fp-tab" aria-selected="false" data-sector="hospitality">Hospitality</button>
@@ -389,8 +390,96 @@
       </div>
     </section>
 
-    <!-- ============ Project gallery ============ -->
-    <section class="projects" id="gallery">
+    <!-- ============ Making process ============ -->
+    <section class="mk" id="making">
+      <div class="container">
+        <div class="mk-head reveal">
+          <span class="eyebrow">Making process</span>
+          <h2>From raw site to finished space.</h2>
+          <p>Short clips and photos from our sites: carpentry, CNC work, stone, ceilings and finishing, done by our own team.</p>
+        </div>
+        <div class="mk-grid is-collapsed reveal" id="mk-grid">
+          <figure class="mk-card">
+            <video class="mk-media" src="assets/video/corridor-panelling.mp4" poster="assets/video/corridor-panelling.jpg" preload="none" muted loop playsinline controls aria-label="Corridor wall panelling and flooring going in"></video><span class="mk-badge">Video</span>
+            <figcaption>Corridor wall panelling and flooring going in</figcaption>
+          </figure>
+          <figure class="mk-card">
+            <img class="mk-media" src="assets/images/making/cnc-jali-panel.jpg" alt="CNC-cut jali panel before finishing" loading="lazy" decoding="async">
+            <figcaption>CNC-cut jali panel before finishing</figcaption>
+          </figure>
+          <figure class="mk-card">
+            <video class="mk-media" src="assets/video/carved-pillar.mp4" poster="assets/video/carved-pillar.jpg" preload="none" muted loop playsinline controls aria-label="Hand-finishing a carved wooden pillar"></video><span class="mk-badge">Video</span>
+            <figcaption>Hand-finishing a carved wooden pillar</figcaption>
+          </figure>
+          <figure class="mk-card">
+            <img class="mk-media" src="assets/images/making/tree-mural-carving.jpg" alt="Tree mural assembled from layered MDF" loading="lazy" decoding="async">
+            <figcaption>Tree mural assembled from layered MDF</figcaption>
+          </figure>
+          <figure class="mk-card">
+            <video class="mk-media" src="assets/video/marble-feature-wall.mp4" poster="assets/video/marble-feature-wall.jpg" preload="none" muted loop playsinline controls aria-label="Marble feature wall being set"></video><span class="mk-badge">Video</span>
+            <figcaption>Marble feature wall being set</figcaption>
+          </figure>
+          <figure class="mk-card">
+            <img class="mk-media" src="assets/images/making/mirror-ceiling-install.jpg" alt="Mirror ceiling panels being fixed" loading="lazy" decoding="async">
+            <figcaption>Mirror ceiling panels being fixed</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/jali-door-finish.mp4" poster="assets/video/jali-door-finish.jpg" preload="none" muted loop playsinline controls aria-label="Spray finish on a jali door"></video><span class="mk-badge">Video</span>
+            <figcaption>Spray finish on a jali door</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/steel-staircase.jpg" alt="Steel staircase frame on site" loading="lazy" decoding="async">
+            <figcaption>Steel staircase frame on site</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/arch-spray-paint.mp4" poster="assets/video/arch-spray-paint.jpg" preload="none" muted loop playsinline controls aria-label="Arches primed and spray-painted"></video><span class="mk-badge">Video</span>
+            <figcaption>Arches primed and spray-painted</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/double-height-ceiling.jpg" alt="Double-height ceiling with a dome cut-out" loading="lazy" decoding="async">
+            <figcaption>Double-height ceiling with a dome cut-out</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/doorway-framing.mp4" poster="assets/video/doorway-framing.jpg" preload="none" muted loop playsinline controls aria-label="Doorway framing walkthrough"></video><span class="mk-badge">Video</span>
+            <figcaption>Doorway framing walkthrough</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/marble-selection.jpg" alt="Bookmatched marble chosen at the yard" loading="lazy" decoding="async">
+            <figcaption>Bookmatched marble chosen at the yard</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/double-height-stair.mp4" poster="assets/video/double-height-stair.jpg" preload="none" muted loop playsinline controls aria-label="Double-height stairwell walkthrough"></video><span class="mk-badge">Video</span>
+            <figcaption>Double-height stairwell walkthrough</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/living-room-progress.jpg" alt="Living room ceiling and wall panels in progress" loading="lazy" decoding="async">
+            <figcaption>Living room ceiling and wall panels in progress</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/tree-mural.mp4" poster="assets/video/tree-mural.jpg" preload="none" muted loop playsinline controls aria-label="Tree mural wall nearing completion"></video><span class="mk-badge">Video</span>
+            <figcaption>Tree mural wall nearing completion</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/lobby-finished.jpg" alt="Finished: office lobby" loading="lazy" decoding="async">
+            <figcaption>Finished: office lobby</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <video class="mk-media" src="assets/video/bird-wall-art.mp4" poster="assets/video/bird-wall-art.jpg" preload="none" muted loop playsinline controls aria-label="Finished: bird wall art detail"></video><span class="mk-badge">Video</span>
+            <figcaption>Finished: bird wall art detail</figcaption>
+          </figure>
+          <figure class="mk-card mk-extra">
+            <img class="mk-media" src="assets/images/making/dining-finished.jpg" alt="Finished: dining area" loading="lazy" decoding="async">
+            <figcaption>Finished: dining area</figcaption>
+          </figure>
+        </div>
+        <div class="mk-more-wrap">
+          <button type="button" class="btn btn-ghost" id="mk-more" aria-controls="mk-grid" aria-expanded="false">Show all 18 clips and photos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Project photos (hidden: feeds the "View project" viewer) ============ -->
+    <section class="projects" id="gallery" hidden aria-hidden="true">
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -1179,6 +1268,6 @@
     <span class="wa-float__label">Chat with us</span>
   </a>
 
-  <script src="assets/js/main.js?v=34"></script>
+  <script src="assets/js/main.js?v=37"></script>
 </body>
 </html>
