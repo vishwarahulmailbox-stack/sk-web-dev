@@ -514,8 +514,8 @@
       if (label) {
         label.textContent = {
           residence: "residential",
-          workspace: "office, banking and lobby",
-          hospitality: "hospitality and clubhouse",
+          workspace: "commercial",
+          hospitality: "hospitality",
           healthcare: "healthcare"
         }[sector] || sector;
       }
