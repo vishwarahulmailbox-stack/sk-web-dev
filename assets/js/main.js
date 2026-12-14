@@ -594,12 +594,40 @@
       if (!open) mkGrid.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
+  /* clips play muted on a loop while they are on screen, pause when scrolled away */
   var mkVideos = document.querySelectorAll(".mk-card video");
-  mkVideos.forEach(function (v) {
-    v.addEventListener("play", function () {
-      mkVideos.forEach(function (o) {
-        if (o !== v && !o.paused) o.pause();
-      });
+  var mkReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (mkVideos.length) {
+    mkVideos.forEach(function (v) {
+      v.muted = true;
+      if (mkReduce) {
+        v.removeAttribute("autoplay");
+        v.pause();
+      }
     });
-  });
+    if (!mkReduce && "IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting && v.offsetParent !== null) {
+            if (v.preload !== "auto") v.preload = "auto";
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.35 });
+      mkVideos.forEach(function (v) { vio.observe(v); });
+      // collapsed cards become visible after "Show all": re-check them
+      if (mkMore) {
+        mkMore.addEventListener("click", function () {
+          mkVideos.forEach(function (v) {
+            vio.unobserve(v);
+            vio.observe(v);
+          });
+        });
+      }
+    }
+  }
 })();
