@@ -462,7 +462,20 @@
       if (!btn) return;
       ev.preventDefault();
       btn.click();
+      // open on the same photo the card shows, else the project's first photo
       var first = document.querySelector('.project-item[data-category="' + cat + '"]');
+      var card = link.closest(".fp-card");
+      var thumb = card && card.querySelector(".fp-img img");
+      if (thumb) {
+        var file = thumb.getAttribute("src").split("/").pop();
+        Array.prototype.some.call(document.querySelectorAll('.project-item[data-category="' + cat + '"] img'), function (img) {
+          if ((img.getAttribute("src") || "").split("/").pop() === file) {
+            first = img.closest(".project-item");
+            return true;
+          }
+          return false;
+        });
+      }
       if (first) first.click();
     });
   });
