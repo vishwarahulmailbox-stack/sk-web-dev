@@ -4842,3 +4842,9 @@ main li,
     display: none;
   }
 }
+
+/* Contact: map sits under the form in the right column */
+.contact-side{display:flex;flex-direction:column;gap:1.5rem;align-self:stretch}
+.contact-side .enq-form{align-self:stretch}
+.map-embed--side{margin-top:0;flex:1 1 auto;display:flex;min-height:260px}
+.map-embed--side iframe{height:auto;min-height:260px;flex:1 1 auto}
