@@ -402,8 +402,7 @@
 
       var formData = new FormData(contactForm);
       var extras = [
-        ["I am a", "role"], ["Service", "service"], ["Space", "space"],
-        ["Area", "area"], ["City", "city"], ["Call between", "callback"]
+        ["City", "city"]
       ].map(function (pair) {
         var v = (formData.get(pair[1]) || "").toString().trim();
         return v ? pair[0] + ": " + v : "";
