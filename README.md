@@ -23,7 +23,7 @@ assets/images/clients/ Client logos (SBI, Mahindra Lifespaces, Newa Group, Obero
 
 ## Content
 
-All copy (about, mission & vision, goals, services, why-us, team, testimonials, contact details) is sourced from your company profile deck. Team photos and all 38 project photos across the 7 named projects (804 Newa Bhakti Park, Duplex Flat Airoli, Sheth Montana, Clubhouse, B Wing Lobby, Samata Clinic, SBI Office) were extracted directly from that PDF.
+All copy (about, mission & vision, goals, services, why-us, team, testimonials, contact details) is sourced from your company profile deck. Team photos and all 38 project photos across the 7 named projects (804 Newa Bhakti Park, Duplex Flat Airoli, Sheth Montana, Clubhouse, B Wing Lobby, Samata Clinic, SBI Global IT Center) were extracted directly from that PDF.
 
 Project photos are grouped into a filterable gallery (All / by project name) instead of separate pages — easier to browse, and easier for you to maintain going forward.
 
