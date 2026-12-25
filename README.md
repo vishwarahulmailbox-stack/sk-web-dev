@@ -7,7 +7,7 @@ A ground-up rebuild of the SK Interior LLP marketing site. No Mobirise, no Boots
 ```
 index.html            Full one-page site: hero, about, mission, goals, services, projects, ongoing, clients, why us, team, testimonials, contact
 thank-you.html         Redirect target after the contact form is submitted
-google-apps-script.gs  Script that sends contact form submissions from your Gmail (see setup below)
+google-apps-script.gs  Old Gmail form script (no longer used; form now uses Web3Forms)
 assets/css/main.css    Entire design system (colors, type, layout, components)
 assets/js/main.js      Sticky nav, mobile menu, scroll reveal, project filter, carousels, contact form
 assets/images/         Photos used on the site, resized and compressed for the web
@@ -27,24 +27,16 @@ All copy (about, mission & vision, goals, services, why-us, team, testimonials, 
 
 Project photos are grouped into a filterable gallery (All / by project name) instead of separate pages — easier to browse, and easier for you to maintain going forward.
 
-## Contact form — sends via your Gmail
+## Contact form — Web3Forms
 
-The form no longer uses Salesforce. It now sends straight from your own Gmail account using a small Google Apps Script, with **Reply-To set to the visitor's email** — so when you hit Reply in Gmail, it goes to them, not back to yourself.
+The enquiry form posts to [Web3Forms](https://web3forms.com), which emails each enquiry to **sales@skinteriorllp.com** (name, mobile, email, city, message). Replying to that email goes to the customer.
 
-**You need to do a one-time, 5-minute setup before the form will work:**
+- The access key is set near the top of `assets/js/main.js` (`WEB3FORMS_ACCESS_KEY`). It is public by design.
+- Free plan: 250 enquiries a month.
+- A hidden `botcheck` field catches simple spam bots.
+- On success the visitor is sent to `thank-you.html`; on failure the form shows the phone number and email.
 
-1. Open `google-apps-script.gs` in this folder — it has full step-by-step instructions in the comments at the top.
-2. Follow those steps at [script.google.com](https://script.google.com) (paste the code, deploy as a Web App, copy the URL it gives you).
-3. Open `assets/js/main.js`, find this line near the top:
-   ```js
-   var CONTACT_FORM_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
-   ```
-   and paste your Web App URL in place of the placeholder text.
-4. Re-upload the site.
-
-Until step 3 is done, the form will show a friendly "isn't connected yet" message instead of failing silently — so you'll know right away if it still needs setup.
-
-Submissions arrive as a plain email in the Gmail inbox you deployed the script under, with the visitor's name, email, phone, and message.
+`google-apps-script.gs` is the old Gmail-based setup and is no longer used.
 
 ## Deploying
 

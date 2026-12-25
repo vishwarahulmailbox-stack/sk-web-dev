@@ -4848,3 +4848,6 @@ main li,
 .contact-side .enq-form{align-self:stretch}
 .map-embed--side{margin-top:0;flex:1 1 auto;display:flex;min-height:260px}
 .map-embed--side iframe{height:auto;min-height:260px;flex:1 1 auto}
+
+/* Web3Forms honeypot: hidden from people, bots fill it */
+.enq-trap{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}

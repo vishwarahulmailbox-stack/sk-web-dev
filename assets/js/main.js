@@ -1,11 +1,11 @@
 (function () {
   "use strict";
 
-  /* ---------- contact form endpoint ----------
-     Paste your Google Apps Script Web App URL here after deploying it.
-     See google-apps-script.gs and README.md for the 5-minute setup.
-     Until this is filled in, the form will show an error instead of sending. */
-  var CONTACT_FORM_ENDPOINT = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  /* ---------- contact form: Web3Forms ----------
+     Enquiries are emailed to sales@skinteriorllp.com by Web3Forms.
+     The access key is public by design (it only allows sending to that inbox). */
+  var CONTACT_FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var WEB3FORMS_ACCESS_KEY = "d32b0a4c-8b22-4e03-a754-ce3dcb94d6ec";
 
   /* ---------- sticky header state ---------- */
   var header = document.querySelector(".site-header");
@@ -373,7 +373,7 @@
     yearEl.textContent = new Date().getFullYear();
   }
 
-  /* ---------- contact form: send via Google Apps Script (Gmail) ---------- */
+  /* ---------- contact form: send via Web3Forms ---------- */
   var contactForm = document.getElementById("contact-form");
   var formStatus = document.getElementById("form-status");
   var formSubmit = document.getElementById("form-submit");
@@ -390,41 +390,50 @@
         return;
       }
 
-      if (!CONTACT_FORM_ENDPOINT || CONTACT_FORM_ENDPOINT.indexOf("PASTE_YOUR") === 0) {
-        formStatus.textContent = "Form isn't connected yet — see README.md to finish setup.";
-        return;
-      }
+      var trap = contactForm.querySelector('input[name="botcheck"]');
+      if (trap && trap.checked) { return; }
 
       var originalLabel = formSubmit.textContent;
       formSubmit.disabled = true;
       formSubmit.textContent = "Sending...";
       formStatus.textContent = "Sending your message...";
 
-      var formData = new FormData(contactForm);
-      var extras = [
-        ["City", "city"]
-      ].map(function (pair) {
-        var v = (formData.get(pair[1]) || "").toString().trim();
-        return v ? pair[0] + ": " + v : "";
-      }).filter(Boolean);
-      if (extras.length) {
-        var msg = (formData.get("message") || "").toString().trim();
-        formData.set("message", extras.join("\n") + (msg ? "\n\n" + msg : ""));
-      }
+      var val = function (name) {
+        var el = contactForm.elements[name];
+        return el ? el.value.trim() : "";
+      };
+      var payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: "New website enquiry: " + val("name") + (val("city") ? " (" + val("city") + ")" : ""),
+        from_name: "SK Interior LLP website",
+        name: val("name"),
+        email: val("email"),
+        phone: val("phone"),
+        city: val("city"),
+        message: val("message") || "(no message)",
+        page: window.location.href
+      };
+
+      var fail = function () {
+        formSubmit.disabled = false;
+        formSubmit.textContent = originalLabel;
+        formStatus.textContent = "Couldn't send right now. Please call +91 98702 00076 or email sales@skinteriorllp.com.";
+      };
 
       fetch(CONTACT_FORM_ENDPOINT, {
         method: "POST",
-        mode: "no-cors",
-        body: formData,
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
       })
-        .then(function () {
-          window.location.href = "thank-you.html";
+        .then(function (res) { return res.json().catch(function () { return {}; }); })
+        .then(function (data) {
+          if (data && data.success) {
+            window.location.href = "thank-you.html";
+          } else {
+            fail();
+          }
         })
-        .catch(function () {
-          formSubmit.disabled = false;
-          formSubmit.textContent = originalLabel;
-          formStatus.textContent = "Something went wrong — please email us directly at sales@skinteriorllp.com.";
-        });
+        .catch(fail);
     });
   }
 
